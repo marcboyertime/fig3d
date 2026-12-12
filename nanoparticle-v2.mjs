@@ -109,7 +109,8 @@ if(layoutV2()){
  const view={zoom:1},phone=matchMedia('(max-width:860px)');
  function size(){
   if(!img.dataset.key)return;const [fw,fh]=FIGURE.size,w=col.clientWidth;
-  const room=phone.matches?Math.min(innerHeight*.42,420):Math.round((innerHeight-56)*.46);
+  const room=phone.matches?Math.min(innerHeight*.42,420):Math.min(Math.round((innerHeight-56)*.46),
+   document.documentElement.classList.contains('guided')?Math.max(220,innerHeight-436):Infinity);
   const fit=Math.round(Math.min(w,room*fw/fh,fw*1.6));
   vp.style.width=fit+'px';vp.style.height=Math.round(fit*fh/fw)+'px';img.style.width=fit*view.zoom+'px';vp.classList.toggle('zoomed',view.zoom>1);
   head.querySelector('[data-z=out]').disabled=view.zoom<=1;head.querySelector('[data-z=in]').disabled=view.zoom>=4;head.querySelector('[data-z=fit]').textContent=view.zoom===1?'Fit':Math.round(view.zoom*100)+'%';

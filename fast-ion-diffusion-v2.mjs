@@ -48,9 +48,9 @@ if(layoutV2()){
   const room=Math.round((innerHeight-56)*.46);
   if(!document.documentElement.classList.contains('guided')||innerWidth<=860)return room;
   // Reserve the taller energy comparison even on the preceding sites step.
-  // At 720 px the step and toolbar use 428 px, the note and gap another 38.
-  // The old picture can then crossfade without pushing the note out of view.
-  return Math.min(room,Math.max(210,innerHeight-466));
+  // Both images and their shared controls must fit during the crossfade.
+  const reserve=innerHeight<=850?506:588;
+  return Math.min(room,Math.max(202,innerHeight-reserve));
  };
 
  // ———— Wait for the page's module (it loads its data first), then lay out the steps ————

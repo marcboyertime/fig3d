@@ -60,11 +60,12 @@ export function createGuide(o, v, jumpTo, opening) {
   status.setAttribute('role','status'); pager.append(status);
   const dock = ex.querySelector('.v2-dock'), stageColumn = o.stage.closest('.stage-column');
   const stack = matchMedia('(max-width:860px)');
-  function positionDock() {
-    if (stack.matches) stageColumn.after(dock);
-    else stageColumn.append(dock);
-  }
-  positionDock(); stack.addEventListener('change', positionDock);
+  // Keep the dock in the caption row, outside the model's sticky area.
+  // Older desktop layouts without subgrid still use a single flex column.
+  if (!CSS.supports('grid-template-rows', 'subgrid')) {
+    const positionDock = () => stack.matches ? stageColumn.after(dock) : stageColumn.append(dock);
+    positionDock(); stack.addEventListener('change', positionDock);
+  } else stageColumn.after(dock);
   const tabs = document.createElement('div'); tabs.className = 'guide-switch';
   const chart = o.paper.matches('.v2-chart,.v2-dview');
   const model = button('guide-view',o.paper.matches('.v2-dview') ? 'Animation' : '3D model');

@@ -229,6 +229,11 @@ html.guided .guide-reading .note-body .paper-links a {display:inline-block;max-w
 html.guided .guide-reading .note-body #paper-caption {margin:0 0 16px}
 html.guided .guide-reading .note-body .source-more summary {padding:4px 0}
 html.guided .v2-chip[aria-pressed=true] {border-color:#95dcd27a;background:#95dcd21c}
+/* Keep the part of the slider ahead of the thumb visible at zero. */
+html.guided .v2-range::-webkit-slider-runnable-track {
+ background:linear-gradient(90deg,var(--v2-accent) var(--f,0%),#637585 var(--f,0%))
+}
+html.guided .v2-range::-moz-range-track {background:#637585}
 html.guided .v2-range::-webkit-slider-thumb {box-shadow:0 0 0 4px #95dcd24d,0 1px 3px #0003}
 html.guided .v2-range::-moz-range-thumb {box-shadow:0 0 0 4px #95dcd24d}
 html.guided .v2-play {border-color:#95dcd270}
@@ -281,7 +286,22 @@ html.guided .energy-reference {font:400 14px/1.4 var(--reading-type);color:var(-
  html.guided .energy-pair {margin-top:8px}
  html.guided .guide-count {margin-top:8px}
  html.guided .energy-reference {margin-top:2px}
- html.guided.layout-v2 #explorer .v2-dock {padding-top:12px}
+ html.guided.layout-v2 #explorer .v2-dock {padding-top:var(--guide-under,12px)}
+}
+
+@media(min-width:861px) and (max-height:755px) {
+ html.guided.layout-v2 .guide-cover {padding-top:calc(var(--v2-mast) + 12px)}
+ html.guided.layout-v2 #explorer.figure-pair {margin-top:13px;--guide-under:10px}
+ html.guided.layout-v2 .v2-step {padding-bottom:8px}
+ html.guided.layout-v2 .figure-pair .paper-head {padding-top:5px;margin-bottom:4px}
+}
+
+/* Pair each electrode label with its equation on a short desktop. */
+@media(min-width:1280px) and (max-height:790px) {
+ html.guided.layout-v2 .v2-rx .reaction-pair > div {
+  display:grid;grid-template-columns:156px minmax(0,1fr);gap:8px;align-items:baseline
+ }
+ html.guided.layout-v2 .v2-rx .reaction-pair p {margin:0}
 }
 
 /* Keep text legible when a close-up fills the frame with reflective gold. */

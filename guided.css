@@ -127,7 +127,7 @@ html.guided .v2-dock .v2-ctl {min-width:0}
 @media(min-width:861px){
   html.guided.layout-v2 #explorer .stage-column {display:flex;flex-direction:column;gap:0}
   html.guided.layout-v2 #explorer .stage-column:has(.v2-dock:not(:empty)) {--v2-stage:clamp(390px,calc(100svh - 310px),720px)}
-  html.guided.layout-v2 #explorer .v2-dock {display:block;padding:18px 0 0}
+  html.guided.layout-v2 #explorer .v2-dock {display:block;padding:var(--guide-under,18px) 0 0}
   html.guided.layout-v2 #explorer .v2-dock:empty {display:none}
   html.guided .v2-dock .v2-ctl:not(:has(.v2-slider)) {display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:12px}
   html.guided .v2-dock .v2-ctl-label {margin:0;color:var(--v2-muted)}
@@ -160,4 +160,67 @@ html.guided .v2-dock .v2-shead {flex-wrap:wrap;gap:3px 12px}
 html.guided .v2-stage .fig-ann:not(.on-paper) .fig-ann-label b {
   color:color-mix(in srgb,var(--tone) 52%,#f3f6ff);
   text-shadow:0 1px 3px #070914,0 0 7px #070914;
+}
+
+/* One baseline for the source and model. The left column supplies the
+   intrinsic figure height, including during a zoom or crossfade. The
+   model fills the first three rows and both captions start in row four.
+   Size containment keeps the WebGL buffer from sizing its own grid. */
+@supports (grid-template-rows: subgrid) {
+ @media(min-width:861px) {
+  html.guided.layout-v2 #explorer.figure-pair {
+    --guide-under:16px;
+    grid-template-areas:'steps stage' 'paper-head stage' 'paper stage' 'paper dock';
+    grid-template-rows:auto max-content max-content auto;
+    /* Keep the conclusion out of the first screen, including on short
+       steps. Put spare room below the comparison instead of between rows. */
+    align-content:start;min-height:calc(100svh - var(--v2-mast) - 140px);
+  }
+  html.guided.layout-v2 #explorer :is(.paper-column,.stage-column) {
+    display:grid;grid-template-columns:minmax(0,1fr);
+    align-self:stretch;row-gap:0;position:relative;top:auto;
+  }
+  html.guided.layout-v2 #explorer .paper-column {grid-template-rows:subgrid}
+  html.guided.layout-v2 #explorer .paper-head,
+  html.guided.layout-v2 #explorer .paper-column > :first-child {align-self:end}
+  html.guided.layout-v2 #explorer .paper-details {grid-row:2;margin-top:var(--guide-under);align-self:start}
+  html.guided.layout-v2 #explorer .v2-stage {
+    align-self:stretch;contain:size;
+    height:auto;min-height:clamp(375px,50svh,450px)
+  }
+  /* Expanded references may be several screens long. Keep the model
+     alongside them until it reaches the same baseline as the figure. */
+  html.guided.layout-v2 #explorer:has(.v2-morebtn[aria-expanded=true]) .v2-stage {
+    position:sticky;top:calc(var(--v2-mast) + 14px);
+    max-height:min(760px,calc(100svh - var(--v2-mast) - 28px))
+  }
+  html.guided.layout-v2 #explorer .v2-dock {grid-area:dock;align-self:start}
+ }
+ @media(min-width:861px) and (max-height:850px) {
+  html.guided.layout-v2 #explorer.figure-pair {--guide-under:12px}
+ }
+}
+
+/* Place the desktop readout beside its slider. Leave a fixed track
+   width as the ion's position and the network description change. */
+@media(min-width:1160px) {
+ html.guided .v2-dock .v2-slider {max-width:700px;align-items:center;position:relative}
+ html.guided .v2-dock .v2-grow {
+  display:grid;grid-template-columns:185px minmax(0,1fr);
+  align-items:center;column-gap:20px;
+ }
+ html.guided .v2-dock .v2-slider[data-fmt=excess] .v2-grow {grid-template-columns:260px minmax(0,1fr)}
+ html.guided .v2-dock .v2-shead {
+  grid-row:1/3;display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex-wrap:nowrap
+ }
+ html.guided .v2-dock .v2-shead :is(sub,sup) {line-height:0}
+ html.guided .v2-dock :is(.v2-track,.v2-ends,.v2-presets,.v2-play) {margin-top:0}
+ html.guided .v2-dock .v2-note {grid-column:1/-1;text-align:center}
+}
+@media(min-width:1160px) and (max-height:940px) {
+ html.guided .v2-dock .v2-note {
+  position:absolute;bottom:calc(100% + 20px);left:50%;transform:translateX(-50%);
+  padding:6px 12px;background:#101522f5;border:1px solid var(--v2-line);border-radius:9px;
+  width:max-content;max-width:65%;pointer-events:none;color:var(--v2-ink2)
+ }
 }
