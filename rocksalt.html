@@ -899,7 +899,7 @@ html.layout-v2 #chartProg:empty::before{content:'\a0'}
 <p class="v2-label"><span class="n">1</span>One hop<span class="pos">2 of 3</span></p>
 <h2 id="v2h-tet">A smaller gap between sites</h2>
 <p class="v2-body">Four red oxygen ions enclose a <b>tetrahedral site</b>, marked in green. Select <b>Four neighbors</b> to see the octahedra that share its triangular faces.</p>
-<div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fFour" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Four neighbors</button><button class="v2-chip" type="button" data-check="#fAll" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>All eight</button></div></div></div>
+<div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fFour" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Four neighbors</button><button class="v2-chip" type="button" data-check="#fAll" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Eight tetrahedral sites</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-tet">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-tet" hidden></div>
 </section>
 <section class="v2-step" data-sec="hop" aria-labelledby="v2h-hop">
@@ -1292,6 +1292,10 @@ const TET_VIEW={yaw:.47,pitch:.15,frame:2.06,target:-.15,metal:.32,oxygen:.36,si
 const fp=(i,j,k)=>V((i-1)*FR.S,(j-1)*FR.S,(k-1)*FR.S);
 // In this cell metal sites are the odd-sum corners, so the centre (1,1,1) is a metal site.
 const T_O=[[0,0,0],[1,1,0],[1,0,1],[0,1,1]],T_C=[[1,0,0],[0,1,0],[0,0,1],[1,1,1]];
+// Each of the eight half-size cubes has one tetrahedral site at its center.
+// The first is the gap enclosed by T_O. The overlay adds the other seven.
+const T_SITES=[];
+for(const x of [.5,1.5])for(const y of [.5,1.5])for(const z of [.5,1.5])T_SITES.push([x,y,z]);
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2];
 function octaPoints(c){const p=fp(...c),S=FR.S;return[V(S,0,0),V(-S,0,0),V(0,S,0),V(0,-S,0),V(0,0,S),V(0,0,-S)].map(d=>d.add(p))}
 function buildFrame(kind){
@@ -1323,7 +1327,7 @@ function buildFrame(kind){
     legend([[hex(COL.site),'Metal site (Li or TM)'],[hex(COL.o),'Oxygen'],[hex(COL.octa),'Octahedron of 6 O','tri']]);
     setVtitle('one rocksalt unit cell · oxygen and metal grids interlock');
   }else{
-    const P=T_O.map(c=>fp(...c)),TC=T_C.map(c=>fp(...c)),T=fp(.5,.5,.5);
+    const P=T_O.map(c=>fp(...c)),TC=T_C.map(c=>fp(...c)),T=fp(...T_SITES[0]);
     solids(g,[{P,F:TET_F,E:TET_E,color:COL.o4}],{opacity:FR.four?.10:.27,edgeOpacity:1});
     ball(g,T,TET_VIEW.site,COL.td,{emissive:0x0d4a24});const gl=makeGlow(0x7dffb0,1.6);gl.position.copy(T);g.add(gl);
     lines(g,TC.map(c=>[T,c]),0xffffff,.55,true);
@@ -1333,7 +1337,7 @@ function buildFrame(kind){
         const face=T_O.filter(o=>Math.abs(o[0]-c[0])+Math.abs(o[1]-c[1])+Math.abs(o[2]-c[2])===1).map(o=>fp(...o));
         solids(g,[{P:face,F:[[0,1,2]],E:[[0,1],[1,2],[0,2]],color:tint[n]}],{opacity:.36,edgeOpacity:1,edgeLighten:.6})});
     }
-    if(FR.all){for(const a of[0,1])for(const b of[0,1])for(const c of[0,1]){if(!a&&!b&&!c)continue;ball(g,fp(a+.5,b+.5,c+.5),.17,COL.td,{emissive:0x0d4a24})}}
+    if(FR.all)for(const site of T_SITES.slice(1))ball(g,fp(...site),.17,COL.td,{emissive:0x0d4a24});
     callout('td',T,'Tetrahedral site','A smaller gap inside four oxygens',{tone:COL.td,r:TET_VIEW.site,dir:[-1,-.08],dist:55});
     callout('corner',TC[3],'Octahedral site','',{r:TET_VIEW.metal,dir:[1,.14],dist:55});
     flushNotes();
