@@ -19,7 +19,7 @@ const PANELS={
  ad:{box:[6,4,495,993],note:'Panels a, d · nanocubes: square {100} faces, with (200) planes 0.209 nm apart'},
  cf:{box:[1013,2,1500,990],note:'Panels c, f · octahedra: triangular {111} faces, with (111) planes 0.242 nm apart'},
  row:{box:[6,2,1500,494],note:'Panels a–c · the photographed particles, about 60 nanometres across'},
- atoms:{box:null,note:'No panel resolves single atoms: the model counts neighbors from its coordinates'},
+ atoms:{box:null,note:'The model supplies the atom counts. Figure 1 shows shapes.'},
  opening:{box:null,note:'Panels a and c · cubes with square faces, octahedra with triangular faces'}
 };
 const LIFT={a:[0,0,498,494],c:[1008,0,1503,494]};

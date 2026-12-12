@@ -30,7 +30,7 @@ if(layoutV2()){
  // The note under the chart says what the chart shows, in the chart's own description (18 October 2026: it used to be the
  // inventory sentence, which the inventory step's words repeat word for word; that sentence moves to "More on this step")
  const note=document.createElement('p');note.className='panel-note';note.setAttribute('aria-live','polite');
- const describe=()=>{const t=`Lithium per host formula unit in each electrode, against graphite x. The markers show the current state; ${mode()==='charge'?'charge raises':'discharge lowers'} graphite x.`;if(note.textContent!==t)note.textContent=t;};
+ const describe=()=>{const t=`Dots mark lithium per formula unit. ${mode()==='charge'?'Charge raises':'Discharge lowers'} graphite x.`;if(note.textContent!==t)note.textContent=t;};
  describe();new MutationObserver(describe).observe($('#inventory-desc'),{childList:true,characterData:true,subtree:true});
  const cap=document.createElement('figcaption');cap.className='paper-details';cap.append(note);
  col.append(chart,cap);

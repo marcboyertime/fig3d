@@ -23,8 +23,8 @@ const PANEL={sites:'2e',average:'2b',cell:'2b',concerted:'3b',single:'3e',barrie
 const NOTE={
  '2e':'Panel e · where lithium spent its time in the simulation: the density stretches along the T–O–T channel',
  '2b':'Panel b · LLZO, its lithium sites drawn as partly filled green spheres and its channels as green bars',
- '3b':'Panel b · the five-ion event and its energy profile, as printed; the ring marks where the model is',
- '3e':'Panel e · one ion along T → O → T, as printed; the ring marks where the model is',
+ '3b':'Panel b · The ring tracks energy along the five-ion path.',
+ '3e':'Panel e · The ring tracks one ion’s energy along T → O → T.',
  '4a':'Panel a · the framework landscape with flat-topped high sites',
  '4b':'Panel b · the same landscape with each high site in a dip'};
 const stepOf=s=>s.question==='sites'?(s.context?'cell':s.occupancy==='average'?'average':'sites'):s.question==='event'?(s.compare==='single'?'single':'concerted'):s.landscape==='b'?'barrierB':'barrier';

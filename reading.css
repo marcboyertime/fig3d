@@ -283,3 +283,19 @@ html.guided .energy-reference {font:400 14px/1.4 var(--reading-type);color:var(-
  html.guided .energy-reference {margin-top:2px}
  html.guided.layout-v2 #explorer .v2-dock {padding-top:12px}
 }
+
+/* Keep text legible when a close-up fills the frame with reflective gold. */
+html.guided.layout-v2 #scene-stage #scene-help,
+html.guided.layout-v2 #scene-stage .camera-controls .reset,
+html.guided.layout-v2 #scene-stage .particle-notes.is-plated .fig-ann-label {
+ background:rgba(13,17,28,.9);color:var(--reading-ink)
+}
+html.guided.layout-v2 #scene-stage #scene-help {
+ border-radius:7px;left:12px;top:12px;padding:5px 9px
+}
+html.guided.layout-v2 #scene-stage .camera-controls .reset {
+ padding-inline:14px;box-shadow:inset 0 0 0 1px #ffffff20;border-radius:18px
+}
+html.guided.layout-v2 #scene-stage .camera-controls .reset:is(:hover,:focus-visible) {
+ background:#23343f;color:var(--paper-white)
+}
