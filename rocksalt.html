@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<script>/* Layout v2 is the default (approved 17 October 2026); ?layout=v1 shows the earlier layout for comparison, &steps=rail the step-rail alternative */if(!/[?&]layout=v1\b/.test(location.search)){document.documentElement.classList.add('layout-v2');if(/[?&]steps=rail\b/.test(location.search))document.documentElement.classList.add('steps-rail')}</script>
+<script>/* Layout v2 is the default (approved 17 October 2026); ?layout=v1 shows the earlier layout for comparison, ?steps=scroll the continuous reader, ?steps=rail the original pager */if(!/[?&]layout=v1\b/.test(location.search)){document.documentElement.classList.add('layout-v2');const stepsMode=new URLSearchParams(location.search).get('steps');if(stepsMode!=='scroll')document.documentElement.classList.add('steps-rail');if(!stepsMode)document.documentElement.classList.add('guided')}</script>
 <!-- Working copy of references/rocksalt-li-pathways-user-original.html (kept unchanged). Edits follow context/space/Companion-001/Claim-Trace-2026-09-30.md: tetrahedral-site wording, 9% small-crystal note, 9% conditions. --><meta charset="utf-8"><title>Rocksalt Li pathways (Hau et al. 2025, Fig. 1) — Fig.3D</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f111b">
@@ -20,10 +20,13 @@
 <meta name="author" content="Marc Boyer">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- /share -->
+<link rel="stylesheet" href="guided.css">
+<link rel="stylesheet" href="reading.css">
 </head><body>
 <link rel="stylesheet" href="module-opening.css"><link rel="stylesheet" href="annotations.css"><script src="module-opening.js"></script><nav class="fig-bar" aria-label="Fig.3D" data-open="1"><a class="fig-brand" href="index.html" aria-label="Fig.3D home">Fig.<span>3D</span></a><span class="fig-tag">PAPER COMPANION</span><a class="fig-back" href="index.html#next-title">Back to the collection</a></nav>
 <title>Rocksalt Li Pathways — Fig.3D</title>
-<link rel="preload" href="assets/fonts/Sora-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Layout: a guided sequence. Step chips across the top, a dark 3D stage that stays in view on the left,
    and the step's explanation and controls on the right.
@@ -454,7 +457,7 @@ html.layout-v2 #chartProg:empty::before{content:'\a0'}
 
 <div class="app">
   <header class="page-head">
-    <div data-open="title"><h1 data-open-line>Rocksalt Li Pathways</h1>
+    <div data-open="title"><h1 data-open-line>Lithium paths in rocksalt</h1>
     <p class="fig-question" data-open-line>How does lithium get through a cathode whose metals are arranged at random?</p></div>
     <section class="fig-intro" aria-label="About this paper" data-open="2" data-phone-after="#explorer">
       <div data-open="2"><h2>Why this paper</h2><p>Most lithium-ion cathodes are ordered oxides built on nickel and cobalt, metals whose supply is concentrated in a few countries. Disordered rocksalts (DRX) can be made from Earth-abundant metals such as manganese. Hau et al., <i>Adv. Mater.</i> 2025, review what makes them work.</p></div>
@@ -834,6 +837,50 @@ html.layout-v2 #chartProg:empty::before{content:'\a0'}
 </div>
 
 <!-- ================= layout v2 (the default): inert under ?layout=v1 ================= -->
+<template id="guide-notes">
+<h2>Lithium needs a continuous path</h2>
+<p>One hop takes a lithium ion to the next site. Extra lithium makes it more likely that these hops form a path across a disordered crystal.</p>
+<details>
+  <summary>How to read Figure 1</summary>
+  <div class="note-body">
+    <p>Each column shows a different arrangement of atoms. From left to right, they are layered, spinel and disordered rocksalt.</p>
+    <figure class="row-map">
+      <div class="row-selector" role="group" aria-label="Highlight a row of Figure 1">
+        <button type="button" aria-pressed="true">Structure</button>
+        <button type="button" aria-pressed="false">One hop</button>
+        <button type="button" aria-pressed="false">Network</button>
+      </div>
+      <div class="row-sheet"><img width="1500" height="850" src="assets/hau-2025-figure-1.webp" loading="lazy" alt="Hau et al. Figure 1. Three crystal structures above diagrams of individual hops and the networks they form."><span aria-hidden="true"></span></div>
+      <figcaption aria-live="polite">
+        <div><p><strong>Top row.</strong> Green marks lithium and purple marks transition metals. Compare the layers on the left with the mixed sites on the right.</p><button type="button" data-revisit="frame">See the crystal in 3D</button></div>
+        <div hidden><p><strong>Middle row.</strong> A dashed circle marks the vacant site. The arrow shows how a lithium ion reaches it through a small gap.</p><button type="button" data-revisit="hop">Follow the ion</button></div>
+        <div hidden><p><strong>Bottom row.</strong> The lines connect sites between which lithium can move. The layered structure has sheets of paths. Spinel has paths in three dimensions.</p><button type="button" data-revisit="drx">Explore the disordered network</button></div>
+      </figcaption>
+    </figure>
+    <p class="note-credit">Hau et al. (2025) · <a href="references/hau-2025-figure-1-original.png" target="_blank" rel="noopener">Full figure ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a></p>
+  </div>
+</details>
+<details>
+  <summary>Why extra lithium helps</summary>
+  <div class="note-body">
+    <p>Disordered rocksalt can use abundant metals such as manganese. Where those metals sit matters. A lithium ion has an easier time moving through a gap when no transition metal sits next to it.</p>
+    <p>Replacing some transition metals with lithium creates more of these openings. Even a connected path can be slow, because the energy of a lithium ion varies from site to site.</p>
+    <button type="button" data-revisit="excess">Compare two lithium levels</button>
+  </div>
+</details>
+<details>
+  <summary>Original passage and sources</summary>
+  <div class="note-body">
+    <div data-include=".source-words .source-quote"></div>
+    <div data-include=".source-words .source-more"></div>
+    <div data-include=".source-words .paper-links"></div>
+    <details class="reference"><summary>Caption, credits and licence</summary>
+      <div data-include=".source-words #paper-caption"></div>
+      <div data-include=".source-words .source-cite"></div>
+    </details>
+  </div>
+</details>
+</template>
 <template id="v2-tpl">
 <nav class="v2-rail" aria-label="Chapters"><a href="#frame" data-ch="0"><span class="n">1</span><span class="t">One hop</span></a><a href="#count" data-ch="1"><span class="n">2</span><span class="t">The doorway</span></a><a href="#perc" data-ch="2"><span class="n">3</span><span class="t">Orderings</span></a><a href="#excess" data-ch="3"><span class="n">4</span><span class="t">Extra lithium</span></a></nav>
 <div class="v2-phonebar"><span class="v2-now"><span class="n">1</span><span class="t">One hop</span><span class="dots"></span></span><button class="v2-chbtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="v2-chapters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button></div>
@@ -842,86 +889,86 @@ html.layout-v2 #chartProg:empty::before{content:'\a0'}
 <div class="v2-steps">
 <section class="v2-step" data-sec="frame" aria-labelledby="v2h-frame">
 <p class="v2-label"><span class="n">1</span>One hop<span class="pos">1 of 3</span></p>
-<h2 id="v2h-frame">All three cathode families stand on one oxygen frame</h2>
-<p class="v2-body">Oxygen ions (red) fill one grid; metal ions fill a second grid that interlocks with it, the arrangement of table salt. Each metal site is wrapped by six oxygens, an <b>octahedron</b>. Layered, spinel and DRX cathodes differ only in which metal sits on which octahedral site.</p>
-<div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fO" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Oxygen</button><button class="v2-chip" type="button" data-check="#fOcta" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>The octahedron around the centre site</button></div></div></div>
+<h2 id="v2h-frame">Six oxygens around one site</h2>
+<p class="v2-body">Look at the top row of Figure 1. All three structures share a framework of oxygen ions. In the model, six red oxygens surround one metal site. Together they form an <b>octahedron</b>.</p>
+<div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fO" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Oxygen</button><button class="v2-chip" type="button" data-check="#fOcta" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Central octahedron</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · Figure 1; p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-frame">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-frame" hidden></div>
 </section>
 <section class="v2-step" data-sec="tet" aria-labelledby="v2h-tet">
 <p class="v2-label"><span class="n">1</span>One hop<span class="pos">2 of 3</span></p>
-<h2 id="v2h-tet">Between the octahedra sit smaller holes: the tetrahedral sites</h2>
-<p class="v2-body">Each is surrounded by only four oxygens. They are normally empty, but they are the doorway lithium uses to move. Each of a tetrahedron’s four faces is also a face of the octahedron around one of four metal sites, and those four sites are what the paper counts next.</p>
-<div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fFour" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>The four octahedra that share its faces</button><button class="v2-chip" type="button" data-check="#fAll" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>All eight in the cube</button></div></div></div>
+<h2 id="v2h-tet">A smaller gap between sites</h2>
+<p class="v2-body">Four oxygens enclose a <b>tetrahedral site</b>. Turn the model to see how each triangular face opens onto a neighboring octahedron. Lithium can pass through this gap.</p>
+<div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fFour" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Four neighbors</button><button class="v2-chip" type="button" data-check="#fAll" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>All eight</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-tet">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-tet" hidden></div>
 </section>
 <section class="v2-step" data-sec="hop" aria-labelledby="v2h-hop">
 <p class="v2-label"><span class="n">1</span>One hop<span class="pos">3 of 3</span></p>
-<h2 id="v2h-hop">Lithium crosses from one octahedron to the next through an empty tetrahedron</h2>
-<p class="v2-body">It cannot jump straight across. It leaves its octahedron through a triangular window of three oxygens, passes the tetrahedral site, and leaves through a second window into the empty octahedron next door. The paper calls this <b>o–t–o diffusion</b>.</p>
+<h2 id="v2h-hop">Follow one lithium ion</h2>
+<p class="v2-body">Slide from start to end. The green ion leaves an octahedron, passes through a tetrahedral site and enters a vacant octahedron. The paper calls this <b>o–t–o diffusion</b>.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#hopS" data-fmt="hop"><button class="v2-play" type="button" data-click="#hopPlay" aria-label="Pause the hop"><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg></button><div class="v2-grow"><div class="v2-shead"><label for="v2r-hop">Lithium along the path</label><output></output></div><div class="v2-track"><input class="v2-range" id="v2r-hop" type="range" min="0" max="100" step="1" value="0"><span class="v2-tick" style="left:calc(9px + (100% - 18px) * 0.5)"></span></div><div class="v2-presets"><button type="button" class="first" data-set="0" style="left:0">Start</button><button type="button" data-set="50" style="left:calc(9px + (100% - 18px) * 0.5)">Tetrahedral site</button><button type="button" class="last" data-set="100" style="left:100%">End</button></div><p class="v2-note">Position along the path, not time.</p></div></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-hop">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-hop" hidden></div>
 </section>
 <section class="v2-step" data-sec="count" aria-labelledby="v2h-count">
 <p class="v2-label"><span class="n">2</span>The doorway<span class="pos">1 of 3</span></p>
-<h2 id="v2h-count">But the metals around that doorway decide whether it is open</h2>
-<p class="v2-body">At the tetrahedral site, lithium is close to all four corners, and a transition metal (TM) on a corner pushes on it. So each tetrahedron is named by how many corners hold a TM. The paper counts only <b>0-TM and 1-TM</b> tetrahedra as active.</p>
+<h2 id="v2h-count">Which gaps can lithium use?</h2>
+<p class="v2-body">Count the purple transition metals (TM) beside the gap. <b>0-TM</b> means none. In this model, two metals turn the ion back. The review treats only 0-TM and 1-TM gaps as active.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">TM on its four corners</p><div class="v2-seg" role="group" aria-label="TM on the corners"><button type="button" data-click="#hopPresets [data-p='0']" aria-pressed="false">0-TM</button><button type="button" data-click="#hopPresets [data-p='1']" aria-pressed="false">1-TM</button><button type="button" data-click="#hopPresets [data-p='2']" aria-pressed="false">2-TM</button><button type="button" data-click="#hopPresets [data-p='3']" aria-pressed="false">3-TM</button><button type="button" data-click="#hopPresets [data-p='4']" aria-pressed="false">4-TM</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-count">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-count" hidden></div>
 </section>
 <section class="v2-step" data-sec="slab" aria-labelledby="v2h-slab">
 <p class="v2-label"><span class="n">2</span>The doorway<span class="pos">2 of 3</span></p>
-<h2 id="v2h-slab">Layered oxides keep a taller lithium slab around the same doorway</h2>
-<p class="v2-body">The same 1-TM tetrahedron twice: in LiCoO₂ as measured, and in the same layers on the ideal cubic frame of spinel and DRX. The measured Li slab is <b>2.60 Å</b> against 2.30 Å. The review ties a tolerable 1-TM hop in layered oxides to a slab of 2.6–2.7 Å.</p>
+<h2 id="v2h-slab">Why one metal can matter</h2>
+<p class="v2-body">The oxygen planes around lithium are <b>2.60 Å</b> apart in the measured LiCoO₂ structure and 2.30 Å apart in the ideal cubic model. More room can ease a 1-TM hop.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show in Figure 1</p><div class="v2-seg" role="group" aria-label="Panel of Figure 1 to outline"><button type="button" data-click="#slabSeg [data-o='layered']" aria-pressed="false">Layered · “tolerable repulsion”</button><button type="button" data-click="#slabSeg [data-o='cubic']" aria-pressed="false">Spinel and DRX · “reduced c-axis”</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · <b>p. 2</b> · cell: COD 1550397</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-slab">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-slab" hidden></div>
 </section>
 <section class="v2-step" data-sec="diva" aria-labelledby="v2h-diva">
 <p class="v2-label"><span class="n">2</span>The doorway<span class="pos">3 of 3</span></p>
-<h2 id="v2h-diva">A hop also needs an empty site to land in, ideally with a second beside it</h2>
-<p class="v2-body">A hop goes most easily when another corner of the same tetrahedron is also empty: two neighbouring empty sites, a <b>divacancy</b>. A Li left on that corner crowds the doorway too. The paper describes Li migration in layered cathodes and DRX as divacancy hops; comparing one empty corner with two is schematic here.</p>
+<h2 id="v2h-diva">Two vacancies leave more room</h2>
+<p class="v2-body">Lithium needs an empty destination. A second empty site next to it reduces crowding. The pair is a <b>divacancy</b>. Compare the two 1-TM examples to isolate that change.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Compare</p><div class="v2-seg" role="group" aria-label="Divacancy comparison"><button type="button" data-click="#divaPresets [data-p='5']" aria-pressed="false">1-TM, two empty</button><button type="button" data-click="#divaPresets [data-p='6']" aria-pressed="false">1-TM, one empty</button><button type="button" data-click="#divaPresets [data-p='7']" aria-pressed="false">0-TM, three empty</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-diva">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-diva" hidden></div>
 </section>
 <section class="v2-step" data-sec="perc" aria-labelledby="v2h-perc">
 <p class="v2-label"><span class="n">3</span>Orderings<span class="pos">1 of 4</span></p>
-<h2 id="v2h-perc">One open doorway is not enough: they have to link across the particle</h2>
-<p class="v2-body">Lithium travels from deep inside a particle to its surface, hop after hop. This grid has no chemistry: each dot is open or blocked, and neighbouring open dots join into islands. Only an island that reaches across lets something through. On this square grid the switch comes near 59% open.</p>
+<h2 id="v2h-perc">When do islands connect?</h2>
+<p class="v2-body">Raise the share of open sites. A path can cross the grid only when separate islands join. That connection is called <b>percolation</b>. This square grid illustrates the idea without modeling a crystal.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#gP" data-fmt="pct"><div class="v2-grow"><div class="v2-shead"><label for="v2r-perc">Open sites</label><output></output></div><div class="v2-track"><input class="v2-range" id="v2r-perc" type="range" min="0" max="100" step="1" value="50"><span class="v2-tick" style="left:calc(9px + (100% - 18px) * 0.59)"></span></div><div class="v2-presets"><button type="button" data-set="50" style="left:calc(9px + (100% - 18px) * 0.5);transform:translateX(-100%)">Half open</button><button type="button" data-set="59" style="left:calc(9px + (100% - 18px) * 0.59);transform:none">59%<span class="v2-long">: the switch on this grid</span></button></div><p class="v2-note">A teaching grid with no chemistry.</p></div></div></div></div>
 <div class="v2-foot"><span class="v2-src">A teaching model · <b>no panel in Figure 1</b></span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-perc">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-perc" hidden></div>
 </section>
 <section class="v2-step" data-sec="layered" aria-labelledby="v2h-layered">
 <p class="v2-label"><span class="n">3</span>Orderings<span class="pos">2 of 4</span></p>
-<h2 id="v2h-layered">So how the metals are ordered decides which networks form</h2>
-<p class="v2-body">Layered first. In cathodes such as NMC and LiCoO₂ the metals sort into flat sheets: a plane of TM, then a plane of Li. The review: only 1-TM and 3-TM environments exist, and the 1-TM channels form a <b>2-D</b> percolating network. This crystal is drawn from the measured LiCoO₂ cell.</p>
+<h2 id="v2h-layered">Layered crystals give lithium sheets</h2>
+<p class="v2-body">In LiCoO₂, layers of transition metals alternate with layers of lithium. Turn the network edge-on. Its connected 1-TM pathways run in <b>two dimensions</b> within the lithium layers.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Build up the picture</p><div class="v2-seg" role="group" aria-label="View"><button type="button" data-click="#modes .mode[data-m='cations']" aria-pressed="false">Metal sites</button><button type="button" data-click="#modes .mode[data-m='examples']" aria-pressed="false">One of each</button><button type="button" data-click="#modes .mode[data-m='tetra']" aria-pressed="false">Open tetrahedra</button><button type="button" data-click="#modes .mode[data-m='network']" aria-pressed="false">Li network</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-layered">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-layered" hidden></div>
 </section>
 <section class="v2-step" data-sec="spinel" aria-labelledby="v2h-spinel">
 <p class="v2-label"><span class="n">3</span>Orderings<span class="pos">3 of 4</span></p>
-<h2 id="v2h-spinel">Spinel builds 0-TM doorways into its pattern, connected in three dimensions</h2>
-<p class="v2-body">Spinel keeps the same frame but orders the metals in a 3-D pattern. Shown is lithiated spinel, Li₂M₂O₄, the state Figure 1 draws: TM on one set of octahedral sites, Li on the other. The review: its 0-TM tetrahedra give low-barrier <b>3-D</b> percolation channels.</p>
+<h2 id="v2h-spinel">Spinel connects in three dimensions</h2>
+<p class="v2-body">In lithiated spinel (Li₂M₂O₄), the ordered metal sites leave a connected network of 0-TM gaps. Turn the model and trace a path from one layer to another.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Build up the picture</p><div class="v2-seg" role="group" aria-label="View"><button type="button" data-click="#modes .mode[data-m='cations']" aria-pressed="false">Metal sites</button><button type="button" data-click="#modes .mode[data-m='examples']" aria-pressed="false">One of each</button><button type="button" data-click="#modes .mode[data-m='tetra']" aria-pressed="false">Open tetrahedra</button><button type="button" data-click="#modes .mode[data-m='network']" aria-pressed="false">Li network</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2; p. 12</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-spinel">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-spinel" hidden></div>
 </section>
 <section class="v2-step" data-sec="drx" aria-labelledby="v2h-drx">
 <p class="v2-label"><span class="n">3</span>Orderings<span class="pos">4 of 4</span></p>
-<h2 id="v2h-drx">Disordered rocksalt: every environment turns up, at random</h2>
-<p class="v2-body">In DRX each metal site holds Li or TM by chance, so every tetrahedron type turns up, 0-TM to 4-TM. Figure 1 keeps only 0-TM hops for spinel and DRX; the text also counts 1-TM hops as active. The 0-TM doorways are scattered. Do they link across the particle?</p>
+<h2 id="v2h-drx">Disorder breaks up the network</h2>
+<p class="v2-body">In this model of <b>disordered rocksalt (DRX)</b>, lithium and transition metals occupy sites at random. Figure 1 shows a network of 0-TM paths. Does this crystal have a route across it?</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Build up the picture</p><div class="v2-seg" role="group" aria-label="View"><button type="button" data-click="#modes .mode[data-m='cations']" aria-pressed="false">Metal sites</button><button type="button" data-click="#modes .mode[data-m='examples']" aria-pressed="false">One of each</button><button type="button" data-click="#modes .mode[data-m='tetra']" aria-pressed="false">Open tetrahedra</button><button type="button" data-click="#modes .mode[data-m='network']" aria-pressed="false">Li network</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-drx">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-drx" hidden></div>
 </section>
 <section class="v2-step" data-sec="excess" aria-labelledby="v2h-excess">
 <p class="v2-label"><span class="n">4</span>Extra lithium<span class="pos">1 of 2</span></p>
-<h2 id="v2h-excess">A random cathode needs extra lithium before its doorways connect across the crystal</h2>
-<p class="v2-body">Only 0-TM doorways reliably carry lithium in DRX, and they sit at random. Monte Carlo simulations quoted by the review put the threshold for a 0-TM network that spans the crystal at about <b>9% Li excess</b>; 10–20% is typical in practice.</p>
+<h2 id="v2h-excess">Can more lithium connect the islands?</h2>
+<p class="v2-body">Extra lithium replaces transition metal. Compare 4% and 12% in this crystal. Gold marks a crossing. The review’s <b>9%</b> estimate applies to a large, random network of 0-TM paths.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#xIn" data-fmt="excess"><div class="v2-grow"><div class="v2-shead"><label for="v2r-excess">Li excess <i>x</i> in Li<sub>1+x</sub>M<sub>1−x</sub>O<sub>2</sub></label><output></output></div><div class="v2-track"><span class="v2-band" style="left:calc(9px + (100% - 18px) * 0.3333333333333333);width:calc((100% - 18px) / 3)"></span><input class="v2-range" id="v2r-excess" type="range" min="0" max="30" step="0.5" value="4"><span class="v2-tick" style="left:calc(9px + (100% - 18px) * 0.3)"></span></div><div class="v2-presets"><button type="button" class="first" data-set="0" style="left:0">None</button><button type="button" data-set="9" style="left:calc(9px + (100% - 18px) * 0.3)">9%<span class="v2-long"> · simulated threshold</span></button><button type="button" data-set="15" data-lo="10" data-hi="20" style="left:calc(9px + (100% - 18px) * 0.5);transform:translateX(-20%)">10–20%<span class="v2-long"> · typical</span></button><button type="button" class="last" data-set="30" style="left:100%">30%</button></div><p class="v2-note">This model: one random crystal, connected if its network crosses it along x.</p></div></div></div></div>
-<p class="v2-limit"><b>Connected is not fast:</b> site-energy disorder can slow lithium 10–100 times (p. 3), not modelled here.</p>
+<p class="v2-limit">Here x is lithium excess in Li₁₊ₓM₁₋ₓO₂. This small crystal can cross at a different x. The calculation tests connectivity only. Site energies also affect how fast lithium moves (pp. 3 and 9).</p>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 3</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-excess">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-excess" hidden></div>
 </section>
 <section class="v2-step" data-sec="real" aria-labelledby="v2h-real">
 <p class="v2-label"><span class="n">4</span>Extra lithium<span class="pos">2 of 2</span></p>
-<h2 id="v2h-real">Real particles: smaller ones need less, and order matters</h2>
-<p class="v2-body">The 9% figure is for perfectly random cations. Lithium only has to reach the nearest surface, so nano-sized DRX can work with less Li excess. Most short-range order found in DRX tends to reduce 0-TM percolation; this page does not model it, and every crystal here is fully random.</p>
+<h2 id="v2h-real">A shorter path can be enough</h2>
+<p class="v2-body">Lithium needs a connected route to a surface. Smaller particles can need less excess lithium for that journey. Real crystals also have local order, which can interrupt paths that appear in this random model.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Crystal size</p><div class="v2-seg" role="group" aria-label="Crystal size"><button type="button" data-click="#sizeSeg [data-l='3']" aria-pressed="false">3 cells</button><button type="button" data-click="#sizeSeg [data-l='4']" aria-pressed="false">4 cells</button><button type="button" data-click="#sizeSeg [data-l='6']" aria-pressed="false">6 cells</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 3</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-real">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-real" hidden></div>
 </section>
@@ -1110,12 +1157,12 @@ let dipQ=null;
 function dip(fn){if(!GL||reduced){fn();return}if(dipQ){dipQ.push(fn);return}dipQ=[fn];
   const els=[canvas,notes&&notes.layer].filter(Boolean);
   Promise.all(els.map(el=>{const from=+getComputedStyle(el).opacity;
-    return el.animate([{opacity:from},{opacity:0}],{duration:240*from,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{})})).then(()=>{
+    return el.animate([{opacity:from},{opacity:0}],{duration:120*from,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{})})).then(()=>{
     const q=dipQ;dipQ=null;q.forEach(f=>f());
     requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(fadeIn)))})}
 // Each fade starts over the one before it and clears it away only once it has finished, so no frame ever falls back to
 // full strength between the two (cancelling first could show the new scene for a frame before its fade took hold).
-function fadeIn(el){const a=el.animate([{opacity:0},{opacity:1}],{duration:420,easing:'ease-out',fill:'forwards'});
+function fadeIn(el){const a=el.animate([{opacity:0},{opacity:1}],{duration:210,easing:'ease-out',fill:'forwards'});
   a.finished.then(()=>{const all=el.getAnimations();all.slice(0,all.indexOf(a)+1).forEach(o=>o.cancel())},()=>{})}
 // What the words should stay off: the drawn atoms (as screen circles) and the stage's own chips.
 // (the buttons in the labels' own pixels: the labels' layer is drawn shifted or folded with the model, kit/layout-v2.mjs)
@@ -1848,10 +1895,10 @@ const FIG_BOX={top:[6,4,1494,312],key:[1150,322,1498,550],hop1:[86,322,344,552],
 function figurePanel(){
   const S=STEPS[step];
   if(opening.on)return['drxTop','Top row, DRX: one of its octahedra, a metal between six oxygens, lifts into the stage.'];
-  if(S.id==='frame')return['top','Top row: layered, spinel and DRX share one rocksalt frame, the frame this cell is cut from.'];
+  if(S.id==='frame')return['top','Top row · layered, spinel and disordered rocksalt (DRX), from left to right.'];
   if(S.id==='tet')return['key','In the key, the small dark-green ball is the Li⁺ tetrahedral interstitial, the site this step adds.'];
   if(S.scene==='hop'){const n=hop.d?hop.d.n:0;
-    if(n===0)return['hop0','Middle row: the 0-TM hop, the only one Figure 1 keeps for spinel and DRX.'];
+    if(n===0)return['hop0','Middle row · 0-TM means no transition metal borders this gap.'];
     if(n===1)return['hop1','Middle row: the layered 1-TM hop, “tolerable repulsion”.'];
     return['cubicMid',`Figure 1 draws only 0-TM and 1-TM hops; this site has ${n} TM around it.`,false]}
   if(S.id==='slab')return SLAB.outline==='cubic'?['cubicMid','Middle row, spinel and DRX: “Reduced c-axis”, the 1-TM hop crossed out, “Only 0-TM sites utilized”.']
@@ -1886,7 +1933,7 @@ function markFigure(){if(!paper)return;const[box,text,matched=true]=figurePanel(
 // The drawing dissolves into the 3D octahedron, the rest of the cell fades in, and the camera turns to the working view.
 // Input on the stage, the figure or the steps, or a key, ends it at once; page scroll elsewhere does not.
 const LIFT={box:[1034,80,1496,312],centre:[1257.81, 201.37],pxPerHalf:55.5679,look:[-0.707107, 0.0, -0.707107],up:[-0.57735, 0.57735, 0.57735],
-  corners:[[1280.4, 233.52], [1212.34, 233.32], [1235.22, 169.22], [1303.27, 169.42]],wait:7000,zoom:2600,reveal:1500,lift:3200,fov:8};
+  corners:[[1280.4, 233.52], [1212.34, 233.32], [1235.22, 169.22], [1303.27, 169.42]],wait:7000,guidedWait:1100,zoom:2600,reveal:1500,lift:3200,fov:8};
 // ---- opening:end
 const opening={on:false,cam:false,phase:'',t0:0,k:1,transit:null,ring:null,parts:null,qReg:null};
 const openingWanted=()=>GL&&LIB&&!!window.Fig3DOpening?.running&&STEPS[step].id==='frame';
@@ -1907,7 +1954,7 @@ function openingInput(e){
 }
 function openingStep(now){
   const o=opening,t=now-o.t0;
-  if(o.phase==='wait'){if(t>=LIFT.wait)startZoom(now);return}
+  if(o.phase==='wait'){if(t>=(document.documentElement.classList.contains('guided')?LIFT.guidedWait:LIFT.wait))startZoom(now);return}
   if(o.phase==='zoom'){setTransit(smooth(clamp(t/LIFT.zoom,0,1)));if(t>=LIFT.zoom)startReveal(now);return}
   if(o.phase==='reveal'){o.transit.style.opacity=String(1-smooth(clamp(t/LIFT.reveal,0,1)));if(t>=LIFT.reveal){o.phase='lift';o.t0=now}return}
   if(o.phase==='lift'){const u=smooth(clamp(t/LIFT.lift,0,1));liftCamera(u);fadeRest(u);if(t>=LIFT.lift)endOpening()}
@@ -2044,7 +2091,7 @@ const V2FMT={
   excess:v=>`${(+v).toFixed(+v%1?1:0)}%`+(CR.sid==='drx'&&CR.an?`<small>${CR.an.spans[0]?'the network joins the two faces':'islands: no way across yet'}</small>`:'')};
 const v2=layoutV2()?createLayoutV2({
   template:$('#v2-tpl'),sections:V2SEC,chapters:['One hop','The doorway','Orderings','Extra lithium'],reduced,
-  bar:$('.fig-bar'),brand:$('.fig-bar .fig-brand'),back:$('.fig-bar .fig-back'),title:'Rocksalt Li pathways',
+  bar:$('.fig-bar'),brand:$('.fig-bar .fig-brand'),back:$('.fig-bar .fig-back'),title:'Lithium paths in rocksalt',
   kickerInto:$('.page-head [data-open="title"]'),credit:{nodes:[$('#paper-caption'),$('.paper-links')],into:$('.source-words')},
   explorer:$('#explorer'),stage:viewer,paper:$('.figure-pair .paper-column'),input:canvas,key:$('#legend'),hint:$('#hint'),
   shifted:()=>[canvas,notes&&notes.layer,$('#labels')],

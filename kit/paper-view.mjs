@@ -78,7 +78,7 @@ export function createPaperView({view, viewport, image, stage, mark, note, zoomO
     mark.classList.toggle('on', on); note.classList.toggle('is-unmatched', !on);
     // A new lit panel is brought up (unless the reader has chosen Fit for this one); no panel returns to Fit
     const key = on ? box.join(',') : ''; litBox = on ? box : null; showInset();
-    if (key !== lit) { lit = key; if (autoFocus() && !stacked.matches && held !== key) focus(on ? box : null); held = null; }
+    if (key !== lit) { lit = key; if (autoFocus() && (!stacked.matches || document.documentElement.classList.contains('guided')) && held !== key) focus(on ? box : null); held = null; }
     if (note.textContent !== text) note.textContent = text;
   }
   zoomIn.addEventListener('click', () => setZoom(step)); zoomOut.addEventListener('click', () => setZoom(1 / step)); fit.addEventListener('click', () => { held = lit; setZoom(0); });

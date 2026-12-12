@@ -47,14 +47,14 @@ export function createPanelFocus({view, viewport, image, stage, figure, zoom, se
     glide = requestAnimationFrame(tick);
   }
   // A phone shows the whole figure; back on a desktop the lit panel is brought up again
-  stacked.addEventListener('change', () => { if (stacked.matches) { if (zoom() > 1) focus(null, true); stop(); } else lit = null; showInset(); });
+  stacked.addEventListener('change', () => { if (stacked.matches && !document.documentElement.classList.contains('guided')) { if (zoom() > 1) focus(null, true); stop(); } else lit = null; showInset(); });
   function update(id, box) {
     const a = !!autoFocus();
     if (a !== auto) { auto = a; lit = null; if (!a) stop(); }   // when the opening ends, the step's panel is brought up
     const key = box ? id + ':' + box.join(',') : '';
     if (key === lit) return;
     lit = key; litBox = box || null; showInset();
-    if (auto && !stacked.matches && held !== key) focus(litBox); held = null;
+    if (auto && (!stacked.matches || document.documentElement.classList.contains('guided')) && held !== key) focus(litBox); held = null;
   }
   return {update, fit() { held = lit; stop(); }, manual: stop};
 }

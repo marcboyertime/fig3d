@@ -1,0 +1,163 @@
+/* A single reading surface for the paper and its reconstruction. */
+html.guided.layout-v2 {
+  --v2-stage: clamp(440px, calc(100svh - 218px), 780px);
+  --guide-gap: clamp(30px, 4vw, 68px);
+  --guide-blue: #a6baff;
+}
+html.guided.layout-v2 .v2-bar { gap: 20px; background: #0f111bf5; }
+html.guided .v2-bar::after {content:''; position:absolute; bottom:-1px; left:0; height:2px; background:#91adff; width:var(--read-progress); transition:width .35s ease}
+html.guided.layout-v2 .v2-bar :is(.v2-rail,.v2-phonebar) { display:none }
+html.guided.layout-v2 .v2-back { margin:0 auto 0 0; border-left:1px solid var(--v2-line2); padding-left:20px; color:var(--v2-muted) }
+html.guided .v2-back:hover {color:white}
+html.guided .v2-bar .v2-pager { display:flex; align-items:center; padding:0; gap:8px; border:none }
+html.guided .v2-bar .v2-pager button,html.guided .v2-bar .guide-skip {
+  display:flex; align-items:center; justify-content:center; height:38px; box-sizing:border-box;
+  padding:0 16px; border:0; border-radius:10px; cursor:pointer; font:500 14px/1 var(--v2-text); letter-spacing:0; white-space:nowrap
+}
+html.guided .v2-bar .guide-skip {color:var(--guide-blue); background:none}
+html.guided .v2-bar .guide-skip[hidden] {display:none}
+html.guided .v2-bar button.guide-trigger { background:transparent; gap:12px; color:var(--v2-ink); margin-right:6px }
+html.guided .v2-bar .guide-trigger::after {content:'';border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:translateY(-2px) rotate(45deg)}
+html.guided .v2-bar .v2-pos {color:var(--guide-blue);font-size:14px}
+html.guided .v2-pos::before {content:'Step '}
+html.guided .v2-bar button.v2-prev {width:40px;font-size:19px}
+html.guided .v2-bar button.v2-next {min-width:94px;color:#0c1121;background:#a5baff;font-weight:600}
+html.guided .v2-bar button:not(:disabled):hover {background:#28304a}
+html.guided .v2-bar button.v2-next:hover {background:#c0ceff}
+html.guided .v2-bar button:disabled {cursor:default}
+html.guided :is(.v2-pager, #guide-index, .guide-switch, .v2-step) :focus-visible {outline:2px solid #c4d5ff;outline-offset:3px}
+.guide-status {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+html.guided #guide-index {
+  margin:auto; width:min(410px,calc(100vw - 32px));max-height:80svh;overscroll-behavior:contain;
+  border:1px solid #38415c;border-radius:20px;padding:0 22px 20px;box-sizing:border-box;
+  background:#151929;color:var(--v2-ink);box-shadow:0 24px 90px #05060dbb;
+}
+html.guided #guide-index::backdrop {background:rgba(4,6,14,.72);backdrop-filter:blur(6px)}
+html.guided #guide-index header {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;gap:10px;padding:15px 0;background:#151929;border-bottom:1px solid var(--v2-line);z-index:1}
+#guide-index h2 {font:500 19px/1.25 var(--v2-display);margin:0;color:var(--v2-ink);letter-spacing:-.02em}
+#guide-index h3 {font:500 13px/1.4 var(--v2-text);margin:18px 0 6px;color:var(--v2-muted);letter-spacing:0;text-transform:none}
+#guide-index button, #guide-index a {display:flex;align-items:center;text-align:left;gap:14px;background:none;border:none;color:var(--v2-ink);font:500 15px/1.3 var(--v2-text);padding:10px 12px;min-height:44px;border-radius:9px;width:100%;cursor:pointer}
+#guide-index .guide-close {width:40px;min-height:40px;justify-content:center;font-size:23px;background:var(--v2-soft)}
+#guide-index button span {font-variant-numeric:tabular-nums;color:var(--v2-muted);font-size:13px}
+#guide-index button:hover {background:#22283d}
+#guide-index [aria-current=step] {background:#273359;color:#dbe4ff}
+#guide-index [aria-current=step]::after {content:'✓';margin-left:auto}
+#guide-index a {margin-top:14px;color:var(--guide-blue);text-decoration:none}
+html.guided.layout-v2 .guide-cover {padding:calc(var(--v2-mast) + 25px) 0 0;margin:0}
+html.guided.layout-v2 .guide-cover :is(.v2-eyebrow,.v2-kicker,.eyebrow) {display:none}
+html.guided.layout-v2 .guide-cover h1 {margin:0;font:500 clamp(26px,2.35vw,34px)/1.18 var(--v2-display);letter-spacing:-.035em;text-wrap:balance}
+html.guided.layout-v2 .guide-cover :is(.fig-question,.question) {margin:8px 0 0;max-width:none;font:400 17px/1.45 var(--v2-text);color:var(--v2-muted);text-wrap:pretty;letter-spacing:0}
+html.guided.layout-v2 #explorer.figure-pair {margin-top:26px;scroll-margin-top:calc(var(--v2-mast) + 16px)}
+html.guided.layout-v2 .figure-pair :is(.paper-column,.pair-head) {position:relative;top:auto;padding:0;z-index:auto}
+html.guided.layout-v2 .figure-pair .paper-column::after {display:none}
+html.guided.layout-v2 .figure-pair .paper-head {min-height:36px;margin-bottom:8px;gap:6px}
+html.guided.layout-v2 .figure-pair .model-head {display:none}
+html.guided.layout-v2 .figure-pair .panel-note {min-height:0;font-size:14px;line-height:1.45}
+html.guided.layout-v2 .figure-pair .paper-details {margin-top:10px}
+html.guided.layout-v2 .v2-steps {padding:0;align-self:start}
+html.guided.layout-v2 .v2-step {border:none;padding:0 0 18px}
+html.guided.layout-v2 .v2-step.v2-chstart .v2-label {display:none}
+html.guided.layout-v2 .v2-step h2 {font:500 clamp(23px,1.9vw,29px)/1.22 var(--v2-display);letter-spacing:-.024em;color:var(--v2-ink)}
+html.guided .v2-step .v2-body {font:400 17px/1.55 var(--v2-text);margin:12px 0 0}
+html.guided .v2-ctl-slot {margin-top:18px}
+html.guided .v2-ctl-slot:empty {display:none}
+html.guided .v2-step .v2-foot {margin-top:10px}
+html.guided .v2-morebtn {min-height:32px;color:var(--guide-blue)}
+html.guided .v2-step.is-current {animation:guide-enter .28s ease-out}
+@keyframes guide-enter {from {opacity:.32;transform:translateY(4px)} to {opacity:1;transform:none}}
+html.guided .figure-pair .v2-figpick:has(button:only-child) {background:none;padding:0;border:0}
+html.guided .figure-pair .v2-figpick button:only-child {color:var(--v2-muted);background:none;padding:0;box-shadow:none}
+html.guided .guide-background {margin:64px 0 0;font:500 25px/1.3 var(--v2-display);letter-spacing:-.02em;scroll-margin-top:90px;color:var(--v2-ink)}
+html.guided .guide-switch {display:none}
+@media(min-width:861px){
+  html.guided.layout-v2 #explorer.figure-pair {
+    grid-template-columns:minmax(0, .82fr) minmax(0,1.18fr);column-gap:var(--guide-gap);
+    grid-template-areas:'steps stage' 'paper-head stage' 'paper stage';grid-template-rows:auto auto 1fr;
+  }
+  html.guided.layout-v2 #explorer .stage-column {grid-row:1/4;top:calc(var(--v2-mast) + 16px)}
+  html.guided.layout-v2 .figure-pair .paper-head {border-top:1px solid var(--v2-line);padding-top:11px}
+  html.guided.layout-v2 .figure-pair .v2-stage {border-radius:20px}
+  html.guided.layout-v2 .figure-pair .v2-figpick button {padding:0 9px}
+}
+@media(max-width:860px){
+  html.guided.layout-v2 .v2-bar {gap:6px;padding-inline:14px}
+  html.guided.layout-v2 .v2-bar .v2-brand {margin-right:auto;font-size:18px}
+  html.guided .v2-bar .v2-pager {gap:5px}
+  html.guided .v2-bar .v2-pager button,html.guided .v2-bar .guide-skip {padding:0 9px;font-size:14px}
+  html.guided .v2-bar button.guide-trigger {margin:0;gap:7px}
+  html.guided .v2-bar button.v2-prev {width:36px}
+  html.guided .v2-bar button.v2-next {min-width:72px}
+  html.guided .guide-chapter {display:none}
+  html.guided.layout-v2 .guide-cover {padding-top:calc(var(--v2-mast) + 19px)}
+  html.guided.layout-v2 .guide-cover h1 {font-size:24px}
+  html.guided.layout-v2 .guide-cover :is(.fig-question,.question) {margin-top:6px;font-size:15px;line-height:1.4}
+  html.guided.layout-v2 #explorer.figure-pair {margin-top:16px;grid-template-areas:'switch' 'stage' 'dock' 'steps';grid-template-rows:auto;row-gap:0}
+  html.guided .guide-switch {display:flex;gap:20px;grid-area:switch;margin-bottom:8px}
+  html.guided .guide-view {background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--v2-muted);font:500 14px/1 var(--v2-text);padding:0 2px;min-height:38px;cursor:pointer}
+  html.guided .guide-view[aria-pressed=true] {color:var(--guide-blue);border-bottom-color:currentColor}
+  html.guided.layout-v2 #explorer :is(.stage-column,.v2-dock) {position:relative;top:auto;padding-top:0}
+  html.guided.layout-v2 #explorer .v2-dock {box-shadow:none;padding:10px 0;min-height:0}
+  html.guided.layout-v2 #explorer .v2-dock:empty {display:none}
+  html.guided.layout-v2 .v2-step {padding:18px 0 0}
+  html.guided.layout-v2 .v2-step h2 {font-size:22px}
+  html.guided.layout-v2 .v2-step .v2-body {font-size:16px;margin-top:9px;line-height:1.5}
+  html.guided .panel-inset {display:none}
+  /* Keep the inactive picture measurable for the WebGL camera and figure
+     registration. Visibility also takes its controls out of the tab order. */
+  html.guided:not(.guide-paper):not(.guide-opening) #explorer :is(.paper-head,.paper-column),
+  html.guided.guide-paper:not(.guide-opening) #explorer .stage-column {
+    position:absolute;inset:0 0 auto;visibility:hidden;pointer-events:none;width:100%;overflow:clip
+  }
+  html.guided.guide-paper #explorer.figure-pair {grid-template-areas:'switch' 'paper-head' 'paper' 'dock' 'steps'}
+  html.guided.guide-opening #explorer.figure-pair {grid-template-areas:'paper-head' 'paper' 'stage' 'dock' 'steps'}
+  html.guided.guide-opening .guide-switch,html.guided.guide-opening .v2-bar .v2-pager {display:none}
+  html.guided .guide-background {margin-top:40px}
+  html.guided .figure-pair .v2-figpick button {padding:0 6px;font-size:12px}
+}
+@media(max-width:380px){
+  html.guided .v2-pos::before {content:none}
+  html.guided .v2-bar .v2-pager button {padding:0 6px}
+}
+@media(prefers-reduced-motion:reduce){
+  html.guided .v2-step.is-current {animation:none}
+  html.guided .v2-bar::after {transition:none}
+}
+html.guided .guide-count {margin:14px 0 0;color:var(--guide-blue);font:500 16px/1.45 var(--v2-text);font-variant-numeric:tabular-nums}
+html.guided .v2-dock .v2-ctl {min-width:0}
+@media(min-width:861px){
+  html.guided.layout-v2 #explorer .stage-column {display:flex;flex-direction:column;gap:0}
+  html.guided.layout-v2 #explorer .stage-column:has(.v2-dock:not(:empty)) {--v2-stage:clamp(390px,calc(100svh - 310px),720px)}
+  html.guided.layout-v2 #explorer .v2-dock {display:block;padding:18px 0 0}
+  html.guided.layout-v2 #explorer .v2-dock:empty {display:none}
+  html.guided .v2-dock .v2-ctl:not(:has(.v2-slider)) {display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:12px}
+  html.guided .v2-dock .v2-ctl-label {margin:0;color:var(--v2-muted)}
+  html.guided .v2-dock .v2-slider {max-width:640px;margin:auto}
+  html.guided .v2-dock .v2-note {margin-top:3px}
+}
+.energy-pair {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.energy-pair button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;padding:5px 0;background:none;border:0;color:var(--v2-ink2);text-align:left;cursor:pointer;font:400 14px/1.35 var(--v2-text)}
+.energy-pair button strong {font-weight:600;color:var(--v2-ink);font-variant-numeric:tabular-nums}
+.energy-pair button[aria-pressed=true] span {color:var(--guide-blue);font-weight:600}
+.energy-pair i {grid-column:1/-1;height:5px;border-radius:3px;background:linear-gradient(to right,#9ba8c4 var(--peak),var(--v2-line) var(--peak))}
+.energy-pair button[aria-pressed=true] i {background:linear-gradient(to right,#9bb4ff var(--peak),var(--v2-line) var(--peak))}
+.energy-pair button:hover span {text-decoration:underline}
+@media(max-width:420px),(min-width:861px) and (max-width:1010px){
+  .energy-pair button {grid-template-columns:1fr;gap:4px}
+}
+html.guided .guide-extra {margin-top:16px;border:0;border-top:1px solid var(--v2-line);background:transparent;padding:0}
+html.guided .guide-extra>summary {cursor:pointer;color:var(--guide-blue);font:500 14px/1.5 var(--v2-text);padding:14px 0}
+html.guided .guide-extra:empty {display:none}
+html.guided.guide-opening :is(#btnExplore,#explore-now,.v2-keybtn) {display:none}
+html.guided .v2-dock .v2-track input[type=range] {width:100%;max-width:none;margin:0}
+html.guided .v2-dock .v2-shead {flex-wrap:wrap;gap:3px 12px}
+@media(max-width:440px) {
+  html.guided.layout-v2 .figure-pair .v2-figpick {flex-wrap:wrap;gap:2px}
+  html.guided.layout-v2 .figure-pair .v2-figpick button {padding:0 5px;font-size:12px}
+  html.guided.layout-v2 .figure-pair .v2-figtools button {min-width:28px}
+}
+/* Keep the species color in the leader. Lift dark reds and greens against
+   the stage without changing the measured label box or the atom itself. */
+html.guided .v2-stage .fig-ann:not(.on-paper) .fig-ann-label b {
+  color:color-mix(in srgb,var(--tone) 52%,#f3f6ff);
+  text-shadow:0 1px 3px #070914,0 0 7px #070914;
+}

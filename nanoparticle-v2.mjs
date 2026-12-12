@@ -83,7 +83,10 @@ if(layoutV2()){
   credit:{nodes:[cap.title,cap.text,cap.links],into:credit},
   explorer:ex,stage,paper:col,input:$('#particle'),hint:$('#scene-help'),
   shifted:()=>[$('#particle'),$('#scene-stage > .particle-notes'),$('#scene-label'),wait],
-  opening:{on:opening,flying:()=>d.flying==='true',end:()=>{if(d.intro==='true')click('#explore-now');}},
+  opening:{on:opening,flying:()=>d.flying==='true',end:()=>{
+   if(document.documentElement.classList.contains('guided'))ex.dispatchEvent(new Event('guide-skip'));
+   else if(d.intro==='true')click('#explore-now');
+  }},
   // Put the model on step k through the page's own controls: its view, face, atom and site; only what differs is pressed.
   // The scene glides its camera and blends its colours, so a step change needs no fade. Nothing is pressed while the
   // opening plays (the model joins the step being read when it ends).
@@ -150,6 +153,24 @@ if(layoutV2()){
  const hash=location.hash.slice(1);let k=v2.idx(hash),linked=k>=0;
  if(!linked&&hash.includes('=')){k=v2.idx(stepOf());linked=k>=0;}
  v2.start(k,linked);
+ if(document.documentElement.classList.contains('guided')){
+  const count=document.createElement('p'); count.className='guide-count';
+  $('.v2-step[data-sec=size] .v2-body').after(count);
+  const sync=()=>{
+   if(opening()||d.lastAction==='explore:')return;
+   const id=SEC[v2.cur]?.id;
+   if(d.view==='size'){
+    count.textContent=$('#surface-percent').textContent+' at the surface · '+$('#surface-exact').textContent.replace(' surface atoms / ',' of ').replace(' total',' atoms');
+   }else if(d.view==='surfaces'||(d.view==='neighbors'&&id!=='found')){
+    v2.reflect(stepOf());
+   }else if(d.view==='binding'){
+    v2.reflect(d.npFace?.startsWith('100')?'sites':'hollows');
+   }
+  };
+  new MutationObserver(sync).observe(ex,{attributes:true,attributeFilter:['data-np-face','data-np-cn','data-view','data-intro']});
+  new MutationObserver(sync).observe($('#surface-percent'),{childList:true,subtree:true});
+  sync();
+ }
  requestAnimationFrame(tick);
  setTimeout(()=>preload([FIGURE.file]),1200);
 }

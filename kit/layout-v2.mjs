@@ -22,6 +22,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const layoutV2 = () => document.documentElement.classList.contains('layout-v2');
 
+import {createGuide} from './guide.mjs';
+
 export function createLayoutV2(o) {
   const H = document.documentElement, S = o.sections, CH = o.chapters, T = o.template.content, reduced = !!o.reduced;
   const v = {rail: H.classList.contains('steps-rail'), secs: [], ctls: [], slots: [], cur: -1, model: -1, follow: true, phone: false,
@@ -59,9 +61,13 @@ export function createLayoutV2(o) {
   $$('.v2-rail a, .v2-chapters a:not(.v2-home)').forEach(a => a.addEventListener('click', e => { e.preventDefault(); menu(false); jumpTo(idx(a.getAttribute('href').slice(1))); }));
   $('.v2-chbtn').addEventListener('click', () => menu($('.v2-chapters').hidden));
   $('.v2-stagechip button').addEventListener('click', () => { v.follow = true; model(v.cur); });
-  $('.v2-prev').addEventListener('click', () => go(v.cur - 1)); $('.v2-next').addEventListener('click', () => go(v.cur + 1));
+  const guide = H.classList.contains('guided') ? createGuide(o, v, jumpTo, opening) : null;
+  $('.v2-prev').addEventListener('click', () => go(v.cur - 1)); $('.v2-next').addEventListener('click', () => {
+    if (guide && v.cur === S.length - 1) guide.finish();
+    else go(v.cur + 1);
+  });
   addEventListener('keydown', e => {
-    if (!v.rail || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target;
+    if (!v.rail || (guide && (document.querySelector('dialog[open]') || e.target.closest?.('canvas,video,[role=slider],[role=tablist],.paper-column,.v2-more-body,.guide-reading'))) || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return; const t = e.target;
     if (t.closest && t.closest('input,select,textarea,[contenteditable]')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(v.cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(v.cur - 1); }
   });
@@ -195,6 +201,7 @@ export function createLayoutV2(o) {
     mb.addEventListener('click', () => {
       const open = mb.getAttribute('aria-expanded') !== 'true'; if (open && v.cur !== k) set(k, 'control');
       if (open) o.more?.(k, body);
+      guide?.details(body, open);
       mb.setAttribute('aria-expanded', String(open)); body.hidden = !open;
     });
   }
@@ -228,7 +235,11 @@ export function createLayoutV2(o) {
       dock();
     });
     rail();
-    if (how !== 'scroll' || (v.follow && !opening.on())) model(k); else show();
+    if (how === 'reflect') {
+      v.model = k;
+      o.onModel?.(k, v.secs[k].querySelector('.v2-more-body'));
+      show();
+    } else if (how !== 'scroll' || (v.follow && !opening.on())) model(k); else show();
   }
   // The step the model shows
   function model(k) {
@@ -252,9 +263,10 @@ export function createLayoutV2(o) {
     const pb = $('.v2-phonebar .v2-now'); pb.querySelector('.n').textContent = ch + 1; pb.querySelector('.t').textContent = CH[ch];
     pb.querySelector('.dots').innerHTML = inCh.map((x, j) => `<i class="${j === pos ? 'on' : ''}"></i>`).join('');
     $('.v2-pos').textContent = `${k + 1} / ${S.length}`; $('.v2-prev').disabled = k === 0;
+    if (guide) { guide.update(k); return; }
     const nx = $('.v2-next'); nx.disabled = k === S.length - 1; nx.textContent = k < S.length - 1 ? `Next: ${S[k + 1].short} →` : 'Last step';
   }
-  function dock() { const d = $('.v2-dock'); v.ctls.forEach((c, j) => { if (!c) return; const want = v.phone && j === v.cur ? d : v.slots[j]; if (c.parentNode !== want) want.append(c); }); }
+  function dock() { const d = $('.v2-dock'); v.ctls.forEach((c, j) => { if (!c) return; const want = (v.phone || guide) && j === v.cur ? d : v.slots[j]; if (c.parentNode !== want) want.append(c); }); }
   // On a phone a docked control is one row with its label (layout-v2.css). Where that is wider than the screen the label
   // steps aside, then the choices take two rows, within the dock's one height; a row that would still not fit scrolls
   // sideways: its edges fade where more is hidden, and the chosen option is brought clear of the fades by the least scroll,
@@ -263,6 +275,7 @@ export function createLayoutV2(o) {
     c.classList.remove('v2-nolabel', 'v2-wrap', 'v2-scroll', 'v2-fade-l', 'v2-fade-r'); c.scrollLeft = 0;
     const wide = () => c.scrollWidth > c.clientWidth + 1;
     if (!wide()) return; c.classList.add('v2-nolabel'); if (!wide()) return; c.classList.add('v2-wrap');
+    if (guide) return;
     const cs = getComputedStyle(d), room = parseFloat(cs.minHeight) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - parseFloat(cs.borderBottomWidth);
     if (!wide() && c.offsetHeight <= room + .5) return; c.classList.remove('v2-wrap'); c.classList.add('v2-scroll');
   }
@@ -326,6 +339,7 @@ export function createLayoutV2(o) {
   // Bring a step to the top of the reading area: scroll sections always; the step rail only when the step would otherwise
   // start under the pinned figure or low on the screen
   function reveal(k, instant) {
+    if (guide) { guide.reveal(instant); return; }
     const top = v.secs[k].getBoundingClientRect().top; if (v.rail && top >= v.readTop - 4 && top < innerHeight * .6) return;
     v.jump = k; clearTimeout(v.jumpT); v.jumpT = setTimeout(() => { v.jump = -1; }, instant || reduced ? 60 : 1500);
     scrollTo({top: top + scrollY - v.readTop + 2, behavior: instant || reduced ? 'instant' : 'smooth'});
@@ -353,7 +367,7 @@ export function createLayoutV2(o) {
     if (o.hint) { const t = o.hint.textContent; if (t !== v.hintText) { v.hintText = t; o.stage.classList.remove('v2-touched'); } }
     // An opening's end puts the model on the step being read, even the same one: a page whose opening ends elsewhere
     // (fast ion's ends on the event; its first step is the sites) comes back to the step
-    const on = opening.on(); if (v.opening && !on) { if (v.follow) model(v.cur); else show(); } v.opening = on;
+    const on = opening.on(); guide?.intro(on); if (v.opening && !on) { if (v.follow) model(v.cur); else show(); } v.opening = on;
     for (const c of v.ctls) {
       if (!c) continue;
       for (const b of c.querySelectorAll('[data-check]')) { const s = $(b.dataset.check); if (s) { const val = String(s.checked); if (b.getAttribute('aria-pressed') !== val) b.setAttribute('aria-pressed', val); } }
@@ -387,6 +401,13 @@ export function createLayoutV2(o) {
   }
   return {
     start, jumpTo, idx,
+    // The reader picked a different atom, site or process directly. Reflect
+    // the new state without asking the adapter to reset the camera or slider.
+    reflect(id) {
+      const k = idx(id);
+      if (!guide || k < 0 || k === v.cur || opening.on()) return;
+      set(k, 'reflect');
+    },
     get cur() { return v.cur; }, get model() { return v.model; }, get shift() { return v.shift; },
     set freeze(d) { v.freeze = d; },
   };

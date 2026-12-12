@@ -159,6 +159,38 @@ if(layoutV2()){
  const hash=location.hash.slice(1);let k=v2.idx(hash),linked=k>=0;
  if(!linked&&hash.includes('=')){k=v2.idx(stepOf(now()));linked=k>=0;}
  v2.start(k,linked);
+ if(document.documentElement.classList.contains('guided')){
+  // Two distinct paths, each measured from its own minimum. Never overlay
+  // these curves or treat their horizontal coordinates as elapsed time.
+  const events=[['concerted','Five ions','3b',P3B],['single','One ion','3e',P3E]];
+  for(const [id] of events){
+   const target=$('.v2-step[data-sec="'+id+'"] .v2-body');
+   const pair=document.createElement('div');pair.className='energy-pair';
+   for(const [ref,name,fig,points] of events){
+    const chip=document.createElement('button');chip.type='button';
+    const energies=points.map(p=>p.energy_eV);
+    const peak=Math.max(...energies)-Math.min(...energies);
+    chip.setAttribute('aria-pressed',String(id===ref));
+    chip.setAttribute('aria-label',name+', Figure '+fig+', barrier '+peak.toFixed(2)+' eV');
+    chip.innerHTML='<span>'+name+' · '+fig+'</span><strong>'+peak.toFixed(2)+' eV</strong><i></i>';
+    chip.style.setProperty('--peak',100*peak/.7+'%');
+    chip.addEventListener('click',()=>{if(ref!==id){
+     v2.jumpTo(v2.idx(ref));
+     $('.v2-step.is-current .energy-pair [aria-pressed=true]').focus({preventScroll:true});
+    }});
+    pair.append(chip);
+   }
+   const note=document.createElement('p');note.className='energy-reference';
+   note.textContent='Each peak is measured from its own curve’s minimum.';
+   target.after(pair,note);
+  }
+  // Changes made with a control in the extra reading must also change the
+  // selected text, panel and curve marker, without replaying the event.
+  ex.addEventListener('click',e=>{
+   if(!e.target.closest('[data-compare],[data-landscape],[data-occupancy],[data-context]'))return;
+   queueMicrotask(()=>{if(!stage.classList.contains('opening'))v2.reflect(stepOf(now()));});
+  });
+ }
  requestAnimationFrame(tick);
  // Every figure the page can show is decoded ahead, once the page is idle, so a change never waits on a file
  setTimeout(()=>preload(Object.values(FIGURES).map(f=>BASE+f.file)),1200);

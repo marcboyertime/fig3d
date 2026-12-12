@@ -1,0 +1,278 @@
+/* Fig.3D reading palette. The page ground matches the rendered films and
+   annotation halos. Species, chart colours and the paper stay independent.
+   Variable Latin fonts from Fontsource 5.3.1. Licences in assets/fonts. */
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader.woff2) format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-weight:200 800;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dm-sans.woff2) format("woff2");font-style:normal;font-weight:100 1000;font-display:swap}
+
+html:root {
+ --reading-title:"Newsreader",Georgia,serif;
+ --reading-type:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --paper-white:#f7f5ef; --reading-ink:#ced3dc; --quiet:#a8b3c2;
+ --sea:#95dcd2; --sea-pale:#c8eee8; --deep:#0c2325; --rule:#ffffff24;
+ --ds-font-text:var(--reading-type);
+ --ds-ink:var(--paper-white);--ds-ink-2:var(--reading-ink);--ds-muted:var(--quiet);
+ --ds-accent:var(--sea);--ds-accent-hover:var(--sea-pale);--ds-accent-ink:var(--deep);--ds-accent-soft:#95dcd21a;
+ --accent:var(--sea); --white:var(--paper-white); --ink:var(--paper-white);
+ --muted:var(--quiet);
+}
+html:root body {font-family:var(--reading-type)}
+::selection{color:#fff;background:#34605e}
+html:root :is(.brand,.fig-brand,.site-footer-brand) {font-family:Sora,var(--reading-type);letter-spacing:-.05em;color:var(--paper-white)}
+html:root :is(.brand,.fig-brand,.site-footer-brand) span {color:var(--sea);font-weight:350}
+html:root .site-footer a:is(:hover,[aria-current=page]) {color:var(--sea)}
+html:root :focus-visible {outline-color:var(--sea)}
+html:root .site-header nav a:hover,html:root .masthead a:not(.brand):hover {color:var(--sea)}
+
+/* Collection and cover */
+.home-hero {background:radial-gradient(ellipse 60% 78% at 75% 42%,#20404540,transparent 72%)}
+html:root #hero-title {font:410 clamp(43px,4.3vw,78px)/1.09 var(--reading-title);letter-spacing:-.023em;color:var(--paper-white)}
+#hero-title #understanding-word {color:var(--sea);font-style:italic;font-weight:390}
+#hero-title :is(#figure-word,#understanding-word) {background-image:linear-gradient(var(--sea),var(--sea))}
+html:root .home-hero .hero-intro {font:400 clamp(17px,1.27vw,20px)/1.58 var(--reading-type);max-width:35ch;color:var(--reading-ink);text-wrap:pretty}
+html:root :is(.home-hero,.about,.cover) .eyebrow,html:root #collection .topic-copy .eyebrow,html:root .hero-kicker {
+ font:500 14px/1.45 var(--reading-type);text-transform:none;letter-spacing:.01em;color:var(--quiet)
+}
+html:root .home-hero .eyebrow {color:var(--sea);margin-bottom:26px}
+html:root .hero-caption {font-family:var(--reading-type);color:var(--paper-white)}
+html:root :is(.hero-continue,#hero-reset,.text-link) {color:var(--sea);border-color:#95dcd26e;text-decoration-color:#95dcd26e}
+html:root .text-link {font-family:var(--reading-type);font-weight:550}
+html:root .text-link:is(:hover,:focus-visible) {color:var(--sea-pale);border-color:var(--sea-pale)}
+.hero-connectors .head,.hero-connectors .dot{fill:var(--sea)}
+html:root .hero-icon {color:var(--sea);background:#95dcd218}
+html:root .hero-scrub input::-webkit-slider-runnable-track {background:linear-gradient(90deg,var(--sea) var(--progress),#ffffff26 var(--progress))}
+html:root .hero-scrub input::-moz-range-progress {background:var(--sea)}
+html:root .hero-species button[aria-pressed=true] {color:var(--sea)}
+html:root #collection h2,html:root #about h2,html:root main .cover h1 {
+ font:410 clamp(40px,4.1vw,66px)/1.06 var(--reading-title);letter-spacing:-.023em;color:var(--paper-white);text-wrap:balance
+}
+html:root #collection h3 {font:445 clamp(26px,2.2vw,37px)/1.12 var(--reading-title);letter-spacing:-.015em;color:var(--paper-white)}
+html:root #collection .topic-copy .eyebrow {font-size:13px;margin-bottom:12px}
+html:root #collection .topic-row:is(:hover,:focus-within) .topic-visual {box-shadow:0 0 0 1px var(--sea)}
+html:root #collection .topic-copy p:not(.eyebrow) {font:400 16px/1.5 var(--reading-type);color:var(--reading-ink);max-width:38ch}
+html:root #collection .text-link {font-size:15px;line-height:1.45;padding:4px 0 5px}
+html:root #collection .text-link::after {content:" ↗";font-weight:400}
+html:root #about {background:#141b24}
+html:root #about .about-copy>p:not(.eyebrow) {font:400 18px/1.6 var(--reading-type);color:var(--reading-ink);max-width:53ch}
+@media(min-width:1500px){html:root #hero-title{font-size:min(3.9vw,75px)}}
+@media(min-width:701px) and (max-width:1100px){html:root #hero-title {font-size:4.9vw}}
+@media(min-width:701px) and (max-width:1100px) and (orientation:portrait){html:root #hero-title {font-size:8.5vw}}
+@media(max-width:700px){html:root #hero-title{font-size:clamp(34px,11.1vw,68px)}
+ html:root .home-hero .eyebrow {margin-bottom:16px}
+ html:root .home-hero .hero-intro {font-size:16px}
+ html:root #collection h3{font-size:29px}
+ html:root #about .about-copy>p:not(.eyebrow) {font-size:16px}
+}
+
+/* About, sources and missing-page copy */
+html:root main .cover h1 {max-width:20ch}
+html:root main .cover .lede {font:400 clamp(17px,1.5vw,21px)/1.6 var(--reading-type);color:var(--reading-ink);max-width:54ch}
+html:root main .sections h2 {font:450 27px/1.15 var(--reading-title);letter-spacing:-.015em}
+html:root main .sections h3 {font:550 18px/1.4 var(--reading-type)}
+html:root main .sections :is(p,li) {font-size:17px;line-height:1.65;color:var(--reading-ink)}
+html:root main .sections .where {font-size:15px;color:var(--quiet)}
+html:root main :is(.sections,.cover) a {color:var(--sea);text-decoration-color:#95dcd275;text-underline-offset:4px}
+html:root main :is(.sections,.cover) a:hover {text-decoration-color:currentColor}
+
+/* Reader. Serif identifies the title and the conclusion. The working
+   question and the controls use the same face as the reading text. */
+html:root.guided {
+ scroll-padding-top:0;
+ --v2-text:var(--reading-type); --v2-ink:var(--paper-white);--v2-ink2:var(--reading-ink);
+ --v2-muted:var(--quiet);--v2-faint:var(--quiet);--v2-soft:#1e2835;--v2-line:#293341;--v2-line2:#364552;
+ --v2-accent:var(--sea);--v2-accent-ink:var(--deep);--guide-blue:var(--sea)
+}
+html.guided.layout-v2 .guide-cover h1 {font:420 clamp(35px,3.1vw,49px)/1.04 var(--reading-title);letter-spacing:-.023em;color:var(--paper-white)}
+html.guided.layout-v2 .guide-cover :is(.question,.fig-question) {margin:6px 0 0;color:#b6c1ce}
+html.guided.layout-v2 .v2-step h2 {font:530 clamp(22px,1.7vw,27px)/1.25 var(--reading-type);letter-spacing:-.028em}
+html.guided.layout-v2 .v2-step .v2-body {text-wrap:pretty;color:var(--reading-ink);line-height:1.58}
+html.guided .v2-bar::after {background:var(--sea)}
+html.guided .v2-bar button.v2-next {color:var(--deep);background:var(--sea)}
+html.guided .v2-bar button:not(:disabled):hover {background:#23343f}
+html.guided .v2-bar button.v2-next:hover {background:var(--sea-pale)}
+html.guided #guide-index {background:#151b26;border-color:#333e4d}
+html.guided #guide-index header {background:#151b26}
+html.guided #guide-index h2 {font:450 25px/1.1 var(--reading-title)}
+html.guided #guide-index button:hover {background:#1e303b}
+html.guided #guide-index button[aria-current=step] {background:#213a40;color:var(--sea-pale)}
+html.guided .energy-pair button[aria-pressed=true] i {background:linear-gradient(to right,var(--sea) var(--peak),var(--v2-line) var(--peak))}
+html.guided .figure-pair .v2-stage {box-shadow:inset 0 0 0 1px #ffffff08}
+@media(max-width:860px){
+ html.guided.layout-v2 .guide-cover h1 {font-size:clamp(30px,7.9vw,38px)}
+ html.guided.layout-v2 .v2-step h2 {font-size:21px}
+ html.guided.layout-v2 .guide-cover :is(.question,.fig-question) {font-size:16px}
+}
+
+/* The paper after the model. A single measure, one short conclusion and
+   optional supporting material. Never float adjacent paragraphs or captions. */
+html.guided .reading-original[hidden],
+html.guided .v2-bar .v2-pager .guide-resume,
+html.guided .v2-bar.reading-now .v2-pager :is(.v2-prev,.v2-next) {display:none}
+html.guided .v2-bar.reading-now .v2-pager .guide-resume {display:flex;color:var(--sea);background:#95dcd214}
+html.guided #guide-index .guide-summary-link {margin-top:12px;color:var(--sea)}
+html.guided.layout-v2 .reading-end {
+ display:flow-root;min-height:calc(100svh - var(--v2-mast) - 156px);
+ margin-top:clamp(74px,6.5vw,100px);padding-top:1px
+}
+html.guided.layout-v2 :is(.guide-reading,nav.nearby[data-page]) {
+ display:block;box-sizing:border-box;width:min(100%,660px);max-width:none;
+ margin:0 auto;border:0;padding:0;text-align:left;
+ color:var(--reading-ink);font:400 17px/1.6 var(--reading-type);letter-spacing:0;overflow-wrap:anywhere
+}
+html.guided.layout-v2 .guide-reading .guide-background {
+ font:430 clamp(32px,2.8vw,42px)/1.12 var(--reading-title);color:var(--paper-white);letter-spacing:-.023em;
+ margin:0;text-wrap:balance;scroll-margin-top:calc(var(--v2-mast) + 56px);outline:none
+}
+html.guided.layout-v2 .guide-reading>p {
+ font:400 18px/1.6 var(--reading-type);max-width:60ch;margin:12px 0 32px;
+ color:var(--reading-ink);letter-spacing:0;text-wrap:pretty
+}
+html.guided.layout-v2 .guide-reading>details {
+ margin:0;padding:0;background:none;border:0;border-top:1px solid var(--rule);border-radius:0;scroll-margin-top:84px
+}
+html.guided.layout-v2 .guide-reading>details:last-of-type {border-bottom:1px solid var(--rule)}
+html.guided.layout-v2 .guide-reading>details>summary {
+ display:flex;align-items:center;justify-content:space-between;gap:22px;cursor:pointer;list-style:none;
+ font:500 17px/1.4 var(--reading-type);letter-spacing:-.008em;color:var(--paper-white);
+ padding:19px 0;text-align:left;scroll-margin-top:84px
+}
+html.guided .guide-reading summary::-webkit-details-marker {display:none}
+html.guided.layout-v2 .guide-reading>details>summary::after {
+ content:"";display:block;flex-shrink:0;width:10px;height:10px;margin:0 5px 4px;
+ border:solid var(--sea);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .18s
+}
+html.guided.layout-v2 .guide-reading>details[open]>summary::after {transform:translateY(4px) rotate(225deg)}
+html.guided.layout-v2 .guide-reading>details:is([open],:hover)>summary {color:var(--sea)}
+html.guided .guide-reading .note-body {font:400 16px/1.62 var(--reading-type);padding:0 0 26px;min-width:0}
+html.guided .guide-reading .note-body :is(p,li,.source-cite) {
+ max-width:64ch;margin:0 0 14px;font:inherit;letter-spacing:0;color:inherit;text-wrap:pretty
+}
+html.guided .guide-reading .note-body p:last-child {margin-bottom:0}
+html.guided .guide-reading .note-body :is(a,summary,button) {
+ color:var(--sea);font:500 15px/1.5 var(--reading-type);letter-spacing:0;text-decoration:underline;
+ text-decoration-color:#95dcd257;text-underline-offset:4px;cursor:pointer
+}
+html.guided .guide-reading .note-body button {border:none;background:none;border-radius:0;text-align:left;min-height:40px;padding:7px 0}
+html.guided .guide-reading .note-body button[data-revisit]::after {content:' ↑'}
+html.guided .guide-reading .note-body :is(a,summary,button):hover {color:var(--sea-pale);text-decoration-color:currentColor}
+html.guided :is(.guide-reading,.nearby) :focus-visible {outline:2px solid var(--sea);outline-offset:4px;border-radius:3px}
+html.guided .guide-reading .note-body .count-list {
+ display:grid;grid-template-columns:1fr auto;max-width:320px;gap:6px 20px;margin:16px 0;font-variant-numeric:tabular-nums
+}
+html.guided .guide-reading .count-list dd {text-align:right;margin:0;color:var(--paper-white)}
+html.guided .guide-reading .row-map {display:block;width:100%;margin:18px 0 8px;padding:0;background:none}
+html.guided .guide-reading .row-selector {display:flex;gap:clamp(12px,3vw,28px);align-items:center;margin-bottom:14px}
+html.guided .guide-reading .row-selector button {text-decoration:none;color:var(--quiet);border:0;border-bottom:2px solid transparent;padding:5px 1px}
+html.guided .guide-reading .row-selector button[aria-pressed=true] {color:var(--sea);border-color:currentColor}
+html.guided .guide-reading .row-sheet {display:block;position:relative;overflow:hidden;border-radius:6px;background:white;cursor:pointer}
+html.guided .guide-reading .row-sheet img {display:block;margin:0;width:100%;height:auto;aspect-ratio:1500/850}
+html.guided .guide-reading .row-sheet span {
+ position:absolute;pointer-events:none;inset:var(--row-top) 0 auto;height:var(--row-height);box-shadow:0 0 0 800px #0c1220a6;
+ transition:top .28s,height .28s
+}
+html.guided .guide-reading .row-map figcaption {display:block;position:static;background:none;padding:0;margin:18px 0 0;color:inherit;font:inherit;max-width:none}
+html.guided .guide-reading .row-map figcaption p {margin:0 0 6px}
+html.guided .guide-reading .note-body :is(.note-credit,.source-cite,.source-quote footer,.fine) {font:400 14px/1.6 var(--reading-type);color:var(--quiet)}
+html.guided .guide-reading .note-body .source-quote {margin:0 0 12px;padding:0 0 0 20px;font:400 17px/1.6 var(--reading-type);color:var(--reading-ink);border-left:2px solid var(--sea)}
+html.guided .guide-reading .note-body .source-more {margin:0 0 22px}
+html.guided .guide-reading .source-more .passage {display:block;background:none;margin:16px 0;padding:0;font:400 16px/1.68 var(--reading-type);color:var(--reading-ink)}
+html.guided .guide-reading .note-body .v2-figcredit {max-width:none;margin:12px 0 0;font:400 15px/1.6 var(--reading-type);color:var(--reading-ink)}
+html.guided .guide-reading .note-body .v2-figcredit .eyebrow {font-weight:550;text-transform:none;color:var(--paper-white)}
+
+html.guided .guide-reading .note-body .notes-grid {display:block;max-width:none;padding:0;margin:0;font:400 16px/1.6 var(--reading-type);color:var(--reading-ink)}
+html.guided .guide-reading .note-body :is(h2,h3) {color:var(--paper-white);font:550 18px/1.35 var(--reading-type);margin:26px 0 10px;letter-spacing:0;text-transform:none}
+
+html.guided .guide-reading .notes-grid ol {padding-left:1.35em}
+html.guided.layout-v2 nav.nearby[data-page] {margin-top:56px}
+html.guided.layout-v2 .nearby h2 {font:450 27px/1.2 var(--reading-title);color:var(--paper-white);text-transform:none;letter-spacing:-.01em;margin:0 0 12px}
+html.guided.layout-v2 .nearby ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;margin:0;padding:0}
+html.guided.layout-v2 .nearby a {display:flex;align-items:center;gap:14px;padding:8px 0}
+html.guided.layout-v2 .nearby a::before {
+ content:"";display:block;flex:0 0 64px;height:58px;border-radius:10px;background:var(--thumbnail) center/cover no-repeat;box-shadow:inset 0 0 0 1px #ffffff0e
+}
+html.guided .nearby a[href="fast-ion-diffusion.html"] {--thumbnail:url(assets/fast-ion-diffusion/card-poster.webp)}
+html.guided .nearby a[href="nanoparticle.html"] {--thumbnail:url(assets/nanoparticle/card-poster.webp)}
+html.guided .nearby a[href="diffusion.html"] {--thumbnail:url(assets/diffusion-card/poster.webp)}
+html.guided .nearby a[href="rocksalt.html"] {--thumbnail:url(assets/share/rocksalt.jpg)}
+html.guided .nearby a[href="battery.html"] {--thumbnail:url(assets/share/battery.jpg)}
+html.guided.layout-v2 .nearby :is([href="rocksalt.html"],[href="battery.html"])::before {background-size:235% auto;background-position:89% 50%}
+html.guided.layout-v2 .nearby .nearby-title {font:500 16px/1.4 var(--reading-type);color:var(--sea);letter-spacing:0}
+html.guided.layout-v2 .nearby a:hover .nearby-title {color:var(--sea-pale);text-decoration:underline;text-underline-offset:4px}
+html.guided.layout-v2 .nearby :is(.nearby-kicker,.nearby-why) {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:700px){
+ html.guided.layout-v2 :is(.guide-reading,nav.nearby[data-page]) {width:calc(100% - 8px)}
+ html.guided.layout-v2 .guide-reading .guide-background {scroll-margin-top:calc(var(--v2-mast) + 34px)}
+ html.guided.layout-v2 .guide-reading>p {font-size:17px;margin:10px 0 24px}
+ html.guided.layout-v2 .guide-reading>details>summary {font-size:16px;padding:17px 0}
+ html.guided .guide-reading .row-selector button {font-size:14px}
+ html.guided.layout-v2 .nearby ul {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html.guided.layout-v2 .guide-reading>details>summary::after,html.guided .guide-reading .row-sheet span {transition:none}
+}
+
+html.guided .guide-reading .reference {margin:12px 0 0;padding:0;background:transparent;border:0}
+html.guided .guide-reading .reference summary {list-style:none;display:inline-flex;align-items:center;gap:8px;padding:6px 0}
+html.guided .guide-reading .reference summary::after {content:'+'}
+html.guided .guide-reading .reference[open] summary::after {content:'−'}
+html.guided .guide-reading .reference[open] summary {margin-bottom:12px}
+html.guided .guide-reading .note-body .current-citation p {text-transform:none;font:550 16px/1.5 var(--reading-type);margin:0 0 10px;color:var(--paper-white)}
+html.guided .guide-reading .note-body .paper-links {margin:6px 0 0;font:400 15px/1.8 var(--reading-type);color:var(--quiet)}
+html.guided .guide-reading .note-body .paper-links a {display:inline-block;max-width:100%}
+html.guided .guide-reading .note-body #paper-caption {margin:0 0 16px}
+html.guided .guide-reading .note-body .source-more summary {padding:4px 0}
+html.guided .v2-chip[aria-pressed=true] {border-color:#95dcd27a;background:#95dcd21c}
+html.guided .v2-range::-webkit-slider-thumb {box-shadow:0 0 0 4px #95dcd24d,0 1px 3px #0003}
+html.guided .v2-range::-moz-range-thumb {box-shadow:0 0 0 4px #95dcd24d}
+html.guided .v2-play {border-color:#95dcd270}
+
+/* Bring attention to the next action without moving it or animating text.
+   Only the fill and a short halo change. Keyboard focus has a steady ring. */
+@keyframes next-light {
+  0%,100% {background-color:#8fd5cb;box-shadow:0 0 5px 0 #71decb12}
+  50% {background-color:#b8f1e8;box-shadow:0 0 17px 1px #71decb50}
+}
+@media (prefers-reduced-motion:no-preference) {
+  html.guided:not(.guide-opening):not(:has(dialog[open])) .v2-bar:not(.reading-now) .v2-next[data-glow]:enabled:not(:hover):not(:focus-visible):not(:active) {
+    animation:next-light 4.4s ease-in-out infinite
+  }
+}
+html.guided .v2-bar button.v2-next:is(:focus-visible,:hover) {
+  background:var(--sea-pale);box-shadow:0 0 14px #71decb38
+}
+html.guided .v2-bar button.v2-next:focus-visible {outline:2px solid var(--sea);outline-offset:3px}
+html.guided .v2-bar button.v2-next:active {background:#8fd5cb;box-shadow:none}
+
+/* A clear forward action, with fixed bounds across labels and glow states. */
+html.guided .v2-bar .v2-pager button.v2-next {gap:8px}
+html.guided .v2-bar .v2-next [aria-hidden=true] {font-size:19px;line-height:1}
+html.guided .energy-reference {font:400 14px/1.4 var(--reading-type);color:var(--quiet);margin:6px 0 0}
+@media(min-width:861px) {
+ html:root.guided {--v2-mast:64px}
+ html.guided.layout-v2 .v2-bar .v2-pager button {height:44px;font-size:15px;border-radius:11px}
+ html.guided.layout-v2 .v2-bar .v2-pager .v2-prev {width:44px;font-size:20px}
+ html.guided.layout-v2 .v2-bar .v2-pager .v2-next {min-width:130px;font-weight:650}
+ html.guided .v2-bar .v2-pos,html.guided .v2-bar .v2-back {font-size:15px}
+ html.guided.layout-v2 .guide-cover {padding-top:calc(var(--v2-mast) + 20px)}
+ html.guided.layout-v2 .guide-cover h1 {font-size:clamp(34px,2.95vw,46px)}
+ html.guided.layout-v2 #explorer.figure-pair {margin-top:22px}
+}
+@media(max-width:860px) {
+ html.guided .next-word {display:none}
+ html.guided .v2-bar .v2-pager button.v2-next {gap:4px}
+}
+@media(min-width:861px) and (max-height:850px) {
+ html.guided.layout-v2 .guide-cover {padding-top:calc(var(--v2-mast) + 16px)}
+ html.guided.layout-v2 .guide-cover h1 {font-size:35px}
+ html.guided.layout-v2 .guide-cover :is(.question,.fig-question) {font-size:16px;margin-top:3px}
+ html.guided.layout-v2 #explorer.figure-pair {margin-top:16px}
+ html.guided.layout-v2 .v2-step {padding-bottom:12px}
+ html.guided.layout-v2 .v2-step h2 {font-size:21px}
+ html.guided.layout-v2 .v2-step .v2-body {font-size:16px;line-height:1.48;margin-top:8px}
+ html.guided.layout-v2 .v2-step .v2-foot {margin-top:6px}
+ html.guided.layout-v2 .figure-pair .paper-head {min-height:32px;padding-top:7px;margin-bottom:5px}
+ html.guided .energy-pair {margin-top:8px}
+ html.guided .guide-count {margin-top:8px}
+ html.guided .energy-reference {margin-top:2px}
+ html.guided.layout-v2 #explorer .v2-dock {padding-top:12px}
+}

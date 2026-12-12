@@ -11,7 +11,8 @@
 <meta property="og:title" content="Diffusion in a particle">
 <meta property="og:description" content="Why do smaller particles fill with lithium so much faster? A film of lithium diffusing into a cut-open sphere, and a radius explorer for an ideal constant-diffusivity model.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Diffusion in a particle","description":"Why do smaller particles fill with lithium so much faster? A film of lithium diffusing into a cut-open sphere, and a radius explorer for an ideal constant-diffusivity model.","inLanguage":"en","learningResourceType":"interactive visualization","isPartOf":{"@type":"WebSite","name":"Fig.3D"}}</script>
-    <link rel="preload" href="assets/fonts/Sora-Variable.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="preview.css"><link rel="stylesheet" href="visual-language.css"><link rel="stylesheet" href="film.css"><link rel="stylesheet" href="module-opening.css"><link rel="stylesheet" href="annotations.css"><script>/* Layout v2 is the default (approved 17 October 2026); ?layout=v1 shows the earlier layout for comparison, &steps=rail the step-rail alternative */if(!/[?&]layout=v1\b/.test(location.search)){document.documentElement.classList.add('layout-v2');if(/[?&]steps=rail\b/.test(location.search))document.documentElement.classList.add('steps-rail')}</script><script src="module-opening.js"></script>
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="preview.css"><link rel="stylesheet" href="visual-language.css"><link rel="stylesheet" href="film.css"><link rel="stylesheet" href="module-opening.css"><link rel="stylesheet" href="annotations.css"><script>/* Layout v2 is the default (approved 17 October 2026); ?layout=v1 shows the earlier layout for comparison, ?steps=scroll the continuous reader, ?steps=rail the original pager */if(!/[?&]layout=v1\b/.test(location.search)){document.documentElement.classList.add('layout-v2');const stepsMode=new URLSearchParams(location.search).get('steps');if(stepsMode!=='scroll')document.documentElement.classList.add('steps-rail');if(!stepsMode)document.documentElement.classList.add('guided')}</script><script src="module-opening.js"></script>
   <noscript><style>.film-stage video{opacity:1}</style></noscript>
   <script type="module" src="preview.js"></script>
   <script type="module" src="film.js"></script>
@@ -27,6 +28,8 @@
 <meta name="author" content="Marc Boyer">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- /share -->
+<link rel="stylesheet" href="guided.css">
+<link rel="stylesheet" href="reading.css">
 </head>
 <body class="preview-page"><header class="preview-header" data-open="1"><a class="brand" href="index.html">Fig.<span>3D</span></a><a href="index.html#collection">Back to the collection</a></header><main><section class="film" aria-labelledby="page-title">
   <header class="module-head"><p class="eyebrow module-eyebrow" data-open="1">FOUNDATION · DIFFUSION</p><div data-open="title"><h1 id="page-title" data-open-line>Diffusion in a particle</h1><p class="fig-question" data-open-line>Why do smaller particles fill with lithium so much faster?</p></div>
@@ -104,7 +107,7 @@
         <div class="experiment-controls">
           <div class="interaction-label"><span class="accent-square" aria-hidden="true"></span> COMPARE SIZES</div>
           <h3>Half the distance<br>A quarter of the time</h3>
-          <p>The characteristic diffusion time scales with the square of the particle radius. A shorter path makes a big difference.</p>
+          <p>Both particles have the same diffusivity. Halving the radius from 50 to 25 nm cuts the time to reach the same average concentration by a factor of four.</p>
           <div class="radius-control"><label for="radius">Particle radius <output id="radius-value" for="radius">50 <span>nm</span></output></label><input id="radius" type="range" min="25" max="100" step="5" value="50" aria-describedby="radius-help"><div class="range-ends"><span>25 nm</span><span>100 nm</span></div><p id="radius-help">Drag to compare the concentration profiles.</p></div>
           <div class="result-line"><output id="scale-value" for="radius">1.00<span>×</span></output><p>the time a 50 nm particle takes<br><small>Diffusion time grows with the radius squared</small></p></div>
           <p class="fixed-inputs">Fixed: D = 10⁻¹⁶ m²/s · elapsed time = 2 s</p>
@@ -116,6 +119,34 @@
 
 <!-- Layout v2 (the default; ?layout=v1 shows the earlier layout): the steps, chapter rail, phone bar, dock and stage chip.
      diffusion-v2.mjs moves them into place; each step is cut from this page's own words and model notes. -->
+<template id="guide-notes">
+<h2>Half the radius, a quarter of the time</h2>
+<p>Lithium enters a particle at its surface and spreads inward. With the same diffusivity, a smaller particle fills faster because the center is closer to the surface.</p>
+<details>
+  <summary>How to read the cutaway</summary>
+  <div class="note-body">
+    <p>Dark purple marks regions with little lithium. Blue marks regions with more. Contours mark 20%, 40%, 60% and 80% of the full concentration.</p>
+    <p>The beads show how concentration changes. An individual ion would take a much more irregular path.</p>
+    <button type="button" data-revisit="fill">Watch the surface fill</button>
+  </div>
+</details>
+<details>
+  <summary>Why does size make such a difference?</summary>
+  <div class="note-body">
+    <p>Random hops often undo the progress of earlier hops. On average, covering twice the distance by diffusion takes four times as long.</p>
+    <p>For a sphere of radius <i>R</i> and diffusivity <i>D</i>, the characteristic time scales with <i>R</i>² / <i>D</i>.</p>
+    <button type="button" data-revisit="size">Compare particle sizes</button>
+  </div>
+</details>
+<details>
+  <summary>Source and model limits</summary>
+  <div class="note-body">
+    <p>The model uses the solution for diffusion in a sphere from J. Crank, <cite>The Mathematics of Diffusion</cite>, 2nd edition (1975), equation 6.18.</p>
+    <p>The sphere keeps its shape and diffusivity. A real electrode also depends on reactions at the surface and interactions between particles, so this example cannot predict charging time for a battery.</p>
+    <button type="button" data-model-notes aria-haspopup="dialog">View the equation and inputs</button>
+  </div>
+</details>
+</template>
 <template id="v2-tpl">
 <nav class="v2-rail" aria-label="Chapters"><a href="#fill" data-ch="0"><span class="n">1</span><span class="t">Watch it happen</span></a><a href="#size" data-ch="1"><span class="n">2</span><span class="t">Compare sizes</span></a></nav>
 <div class="v2-phonebar"><span class="v2-now"><span class="n">1</span><span class="t">Watch it happen</span><span class="dots"></span></span><button class="v2-chbtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="v2-chapters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button></div>
@@ -124,7 +155,7 @@
 <section class="v2-step" data-sec="fill" aria-labelledby="v2h-fill">
 <p class="v2-label"><span class="n">1</span>Watch it happen<span class="pos">1 of 4</span></p>
 <h2 id="v2h-fill">The surface fills first</h2>
-<p class="v2-body">Lithium enters through the surface, so the outer shell is full long before the middle.</p>
+<p class="v2-body">The model holds the surface at a high lithium concentration. The outer layer fills while the center is still nearly empty.</p>
 <p class="v2-limit">The beads show where the lithium is: they follow the amount, not the random path of any one ion.</p>
 <div class="v2-foot"><span class="v2-src">In the model · Crank (1975), eq. 6.18</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-fill">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-fill" hidden></div>
 </section>
@@ -138,7 +169,7 @@
 <section class="v2-step" data-sec="empty" aria-labelledby="v2h-empty">
 <p class="v2-label"><span class="n">1</span>Watch it happen<span class="pos">3 of 4</span></p>
 <h2 id="v2h-empty">Empty the surface, and lithium leaves</h2>
-<p class="v2-body">The outer shell drains first while the center is still full.</p>
+<p class="v2-body">The surface concentration drops first. The center still holds most of its lithium.</p>
 <p class="v2-limit">The cutaway is a viewing aid, not a change to the sphere’s boundary conditions.</p>
 <div class="v2-foot"><span class="v2-src">In the model · Crank (1975), eq. 6.18</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-empty">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-empty" hidden></div>
 </section>
@@ -152,7 +183,7 @@
 <section class="v2-step" data-sec="size" aria-labelledby="v2h-size">
 <p class="v2-label"><span class="n">2</span>Compare sizes<span class="pos">1 of 1</span></p>
 <h2 id="v2h-size">Half the distance, a quarter of the time</h2>
-<p class="v2-body">The characteristic diffusion time scales with the square of the particle radius. A shorter path makes a big difference.</p>
+<p class="v2-body">Both particles have the same diffusivity. Halving the radius from 50 to 25 nm cuts the time to reach the same average concentration by a factor of four.</p>
 <div class="v2-rx"></div>
 <div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#radius" data-out="#radius-value"><div class="v2-grow"><div class="v2-shead"><label for="v2r-size">Particle radius</label><output></output></div><div class="v2-track"><input class="v2-range" id="v2r-size" type="range" min="25" max="100" step="5" value="50"></div><div class="v2-ends" aria-hidden="true"><span>25 nm</span><span>100 nm</span></div></div></div></div></div>
 <p class="v2-limit">Fixed: D = 10⁻¹⁶ m²/s, elapsed time 2 s. An idealized sphere with illustrative inputs: a starting point for understanding diffusion, not a prediction of battery performance.</p>

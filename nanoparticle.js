@@ -29,7 +29,7 @@ function action(event,{camera=true}={}){
  $('explorer').dataset.lastAction=event.type+':'+(event.value||'');$('explorer').dataset.actions=($('explorer').dataset.actions||'').split('|').slice(-7).concat(event.type+':'+(event.value||'')).join('|');const inputTime=performance.now();const before=state,wasIntro=state.intro,wasStacking=state.stacking;
  // Explore lands exactly where the full opening ends: the corner atom, the whole particle, one invitation.
  const lands=event.type==='explore'&&wasIntro;if(lands)state=landing(state);
- state=reduce(state,event);if(wasIntro&&!state.intro)finishIntro(true,before);
+ state=reduce(state,event);if(wasIntro&&!state.intro)finishIntro(!event.skipLift,before);
  // Explore's invitation waits for the lift: until the atoms have resolved, a tap has nothing to choose. It stays until the reader's next step.
  if(lands)invite=lifting?'held':'shown';else if(event.type!=='pause')invite=false;
  update();if(lands&&invite==='shown')caption(...INVITE);if(scene)scene.inputTime=inputTime;scene?.setState(shown());
@@ -176,6 +176,11 @@ $('paper-dialog').addEventListener('close',()=>{
  lastTime=0;
  if(resumeAfterPaper&&state.paused)action({type:'pause'},{camera:false});
  resumeAfterPaper=false;scene?.wake();
+});
+// Direct navigation in the guide must not wait for the tour's pending camera move.
+$('explorer').addEventListener('guide-skip',()=>{
+ if(state.intro)action({type:'explore',skipLift:true});
+ else if(lifting)endLift();
 });
 $('explore-now').addEventListener('click',()=>action({type:'explore'}));$('intro-pause').addEventListener('click',()=>{action({type:'pause'},{camera:false});$('intro-pause').textContent=state.paused?'Resume':'Pause';$('intro-pause').setAttribute('aria-label',state.paused?'Resume opening':'Pause opening');scene?.wake();});
 document.querySelectorAll('.view-tabs [data-view]').forEach(b=>{b.addEventListener('click',()=>action({type:'view',value:b.dataset.view}));b.addEventListener('keydown',e=>{let i=VIEWS.indexOf(state.view);if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();i=e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowRight'?1:3))%4;action({type:'view',value:VIEWS[i]});$('tab-'+VIEWS[i]).focus();}});});

@@ -7,7 +7,8 @@
 <meta property="og:title" content="Inside a nanoparticle">
 <meta property="og:description" content="Explore gold crystal faces, atomic neighbors, particle size and adsorption geometry in one interactive 3D nanoparticle.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Inside a nanoparticle","description":"Explore gold crystal faces, atomic neighbors, particle size and adsorption geometry in one interactive 3D nanoparticle.","inLanguage":"en","learningResourceType":"interactive visualization","isPartOf":{"@type":"WebSite","name":"Fig.3D"},"isBasedOn":{"@type":"ScholarlyArticle","headline":"Effect of crystal facets in plasmonic catalysis","datePublished":"2024","sameAs":"https://doi.org/10.1038/s41467-024-47994-y","isPartOf":{"@type":"Periodical","name":"Nature Communications"},"author":[{"@type":"Person","name":"Y. Kang"},{"@type":"Person","name":"et al."}]}}</script>
-<link rel="preload" href="assets/fonts/Sora-Variable.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/nanoparticle/kang-figure-1a-f.webp" as="image"><link rel="stylesheet" href="visual-language.css"><link rel="stylesheet" href="nanoparticle.css?v=20261016-1"><link rel="stylesheet" href="module-opening.css"><link rel="stylesheet" href="annotations.css"><script>/* Layout v2 is the default (approved 17 October 2026); ?layout=v1 shows the earlier layout for comparison, &steps=rail the step-rail alternative */if(!/[?&]layout=v1\b/.test(location.search)){document.documentElement.classList.add('layout-v2');if(/[?&]steps=rail\b/.test(location.search))document.documentElement.classList.add('steps-rail')}</script><script src="module-opening.js"></script>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/nanoparticle/kang-figure-1a-f.webp" as="image"><link rel="stylesheet" href="visual-language.css"><link rel="stylesheet" href="nanoparticle.css?v=20261016-1"><link rel="stylesheet" href="module-opening.css"><link rel="stylesheet" href="annotations.css"><script>/* Layout v2 is the default (approved 17 October 2026); ?layout=v1 shows the earlier layout for comparison, ?steps=scroll the continuous reader, ?steps=rail the original pager */if(!/[?&]layout=v1\b/.test(location.search)){document.documentElement.classList.add('layout-v2');const stepsMode=new URLSearchParams(location.search).get('steps');if(stepsMode!=='scroll')document.documentElement.classList.add('steps-rail');if(!stepsMode)document.documentElement.classList.add('guided')}</script><script src="module-opening.js"></script>
 <script src="navigation-motion.js"></script><script defer src="assets/battery-three-r128.min.js"></script><script type="module" src="nanoparticle.js?v=20261018-1"></script><script type="module" src="nanoparticle-v2.mjs"></script>
 <noscript><style>#paper{display:flex!important}.caption[aria-live],#explore-controls,.explorer-toolbar,.scene-footer{display:none}</style></noscript>
 <link rel="stylesheet" href="nearby.css"><link rel="stylesheet" href="design-system.css"><link rel="stylesheet" href="figure-pair.css?v=3"><link rel="stylesheet" href="layout-v2.css"><link rel="stylesheet" href="nanoparticle-v2.css">
@@ -21,6 +22,8 @@
 <meta name="author" content="Marc Boyer">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- /share -->
+<link rel="stylesheet" href="guided.css">
+<link rel="stylesheet" href="reading.css">
 </head><body>
 <a class="skip" href="#explorer">Skip to the visualization</a>
 <header class="masthead" data-open="1"><a class="brand" href="index.html" aria-label="Fig.3D home">Fig.<span>3D</span></a><a class="back-link" href="index.html#collection"><span aria-hidden="true">↗</span> The collection</a></header>
@@ -60,10 +63,42 @@
 </div>
 </section>
 <script src="phone-order.js"></script>
-<section class="notes" id="scientific-notes" data-open="6"><details><summary>Source &amp; scientific model <span aria-hidden="true">+</span></summary><div class="notes-grid"><div><h2>One ideal particle,<br>two kinds of terrace</h2><p>Our gold cuboctahedron is generated from an FCC lattice. The model uses a = 4.08 Å and whole atomic shells. It combines six {100} and eight {111} faces. It is an explanatory model, not a reconstruction of the photographed particles or their size.</p><p>Neighbors are calculated from coordinates. Lines connect nearest neighbors; they do not represent individual covalent bonds. Hiding atoms changes visibility, never the scientific count. A surface atom has fewer than 12 nearest neighbors in this unrelaxed model.</p></div><div><h2>Geometry opens a question</h2><p>Atop, bridge and hollow markers locate possible adsorption positions. The marker is a geometric probe, not a molecule, calculated path or identified active site. Chemistry also depends on electronic structure, adsorbate, potential and environment.</p><p>The paper’s slab calculations use VASP / PAW / PBE, four-layer 4 × 2 surfaces (128 atoms), 30 Å vacuum and a 450 eV cutoff. Reaction free energies include zero-point and entropy corrections at 298.15 K. See the paper’s DFT Calculation section and Figure S10. Plasmonic excitation and quantitative activity prediction are outside this explorer.</p><p><a href="https://www.nature.com/articles/s41467-024-47994-y" target="_blank" rel="noopener">Kang et al. · Effect of crystal facets in plasmonic catalysis ↗</a></p><p class="fine">Figure 1 © the authors 2024, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. Panels a–f are shown beside the model and the complete figure is linked; panels are cropped losslessly, and the outlines over them are Fig.3D’s. Fig.3D is an independent explainer, not affiliated with or endorsed by the authors or the publisher.</p><p><a href="references/nanoparticle/scientific-notes.md">Model assumptions &amp; claim ledger</a> · <a href="references/nanoparticle/kang-2024-figure-1.png" target="_blank">Full original figure</a> · <a href="https://docs.ase-lib.org/ase/cluster/cluster.html" target="_blank" rel="noopener">Independent ASE reference</a></p></div></div></details></section>
+<section class="notes" id="scientific-notes" data-open="6"><details><summary>Source &amp; scientific model <span aria-hidden="true">+</span></summary><div class="notes-grid"><div><h2>One ideal particle,<br>two kinds of terrace</h2><p>Our gold cuboctahedron is generated from an FCC lattice. The model uses a = 4.08 Å and whole atomic shells. It combines six {100} and eight {111} faces. It is an explanatory model, not a reconstruction of the photographed particles or their size.</p><p>Neighbors are calculated from coordinates. Lines connect nearest neighbors; they do not represent individual covalent bonds. Hiding atoms changes visibility, never the scientific count. A surface atom has fewer than 12 nearest neighbors in this unrelaxed model.</p></div><div><h2>Geometry opens a question</h2><p>A molecule might sit over one atom, between two atoms, or in a hollow. The marker shows only the geometry of each position. Chemistry also depends on electronic structure, adsorbate, potential and environment.</p><p>The paper’s slab calculations use VASP / PAW / PBE, four-layer 4 × 2 surfaces (128 atoms), 30 Å vacuum and a 450 eV cutoff. Reaction free energies include zero-point and entropy corrections at 298.15 K. See the paper’s DFT Calculation section and Figure S10. Plasmonic excitation and quantitative activity prediction are outside this explorer.</p><p><a href="https://www.nature.com/articles/s41467-024-47994-y" target="_blank" rel="noopener">Kang et al. · Effect of crystal facets in plasmonic catalysis ↗</a></p><p class="fine">Figure 1 © the authors 2024, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. Panels a–f are shown beside the model and the complete figure is linked; panels are cropped losslessly, and the outlines over them are Fig.3D’s. Fig.3D is an independent explainer, not affiliated with or endorsed by the authors or the publisher.</p><p><a href="references/nanoparticle/scientific-notes.md">Model assumptions &amp; claim ledger</a> · <a href="references/nanoparticle/kang-2024-figure-1.png" target="_blank">Full original figure</a> · <a href="https://docs.ase-lib.org/ase/cluster/cluster.html" target="_blank" rel="noopener">Independent ASE reference</a></p></div></div></details></section>
 
 <!-- Layout v2 (the default; ?layout=v1 shows the earlier layout): the steps, chapter rail, phone bar, dock and stage chip.
      nanoparticle-v2.mjs moves them into place; each step is cut from this page's own captions and notes. -->
+<template id="guide-notes">
+<h2>Where a gold atom sits matters</h2>
+<p>Atoms at edges and corners have fewer neighbors than atoms on a flat face. Under illumination, Kang and colleagues found evidence that these exposed sites played a leading role in converting CO₂ to CO.</p>
+<details>
+  <summary>How to read Figure 1</summary>
+  <div class="note-body">
+    <p>Panel a shows cubes with square faces. Panel c shows octahedra with triangular faces. The images show different particles, each about 60 nanometers across.</p>
+    <p>The small model combines both kinds of face in one ideal gold crystal so you can compare their atomic patterns.</p>
+    <button type="button" data-revisit="square">Compare the two faces</button>
+  </div>
+</details>
+<details>
+  <summary>How many neighbors does each atom have?</summary>
+  <div class="note-body">
+    <p>These are nearest-neighbor counts in the ideal crystal. Face counts exclude edges and corners.</p>
+    <dl class="count-list"><dt>Interior</dt><dd>12</dd><dt>Triangular face</dt><dd>9</dd><dt>Square face</dt><dd>8</dd><dt>Edge</dt><dd>7</dd><dt>Corner</dt><dd>5</dd></dl>
+    <button type="button" data-revisit="corner">Inspect a corner atom</button>
+  </div>
+</details>
+<details>
+  <summary>Sources and model limits</summary>
+  <div class="note-body">
+    <div class="current-citation" data-include=".notes .v2-figcredit .eyebrow"></div>
+    <p>The model counts neighbors in an ideal gold crystal. Geometry alone cannot tell us where a chemical reaction will occur.</p>
+    <div data-include=".notes .v2-figcredit .paper-links"></div>
+    <details class="reference"><summary>Figure caption, methods and credits</summary>
+      <div data-include=".notes .v2-figcredit"></div>
+      <div data-include=".notes .notes-grid"></div>
+    </details>
+  </div>
+</details>
+</template>
 <template id="v2-tpl">
 <nav class="v2-rail" aria-label="Chapters"><a href="#square" data-ch="0"><span class="n">1</span><span class="t">Surfaces</span></a><a href="#face" data-ch="1"><span class="n">2</span><span class="t">Neighbors</span></a><a href="#size" data-ch="2"><span class="n">3</span><span class="t">Size</span></a><a href="#sites" data-ch="3"><span class="n">4</span><span class="t">Binding</span></a></nav>
 <div class="v2-phonebar"><span class="v2-now"><span class="n">1</span><span class="t">Surfaces</span><span class="dots"></span></span><button class="v2-chbtn" type="button" aria-label="Chapters" aria-expanded="false" aria-controls="v2-chapters"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h9"/></svg></button></div>
@@ -71,24 +106,24 @@
 <div class="v2-steps">
 <section class="v2-step" data-sec="square" aria-labelledby="v2h-square">
 <p class="v2-label"><span class="n">1</span>Surfaces<span class="pos">1 of 2</span></p>
-<h2 id="v2h-square">A square terrace</h2>
-<p class="v2-body">Look along this {100} face: the atoms form a square grid. Turn the particle to see how the terrace meets its neighbors.</p>
+<h2 id="v2h-square">Find the square pattern</h2>
+<p class="v2-body">The cubes in panels a and d expose {100} faces. Turn the model to see the square grid of atoms on one face. The model is an ideal gold crystal, much smaller than the particles in the images.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Choose a terrace</p><div class="v2-seg" role="group" aria-label="Choose a terrace"><button type="button" data-click="[data-face='100:1,0,0']" aria-pressed="false">Square {100}</button><button type="button" data-click="[data-face='111:1,1,1']" aria-pressed="false">Triangular {111}</button></div></div></div>
 <p class="v2-limit">An ideal gold crystal, one sphere per atom: far smaller than the real particles, and not reconstructed from the images.</p>
 <div class="v2-foot"><span class="v2-src">In the paper · Figure 1a, d</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-square">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-square" hidden></div>
 </section>
 <section class="v2-step" data-sec="triangle" aria-labelledby="v2h-triangle">
 <p class="v2-label"><span class="n">1</span>Surfaces<span class="pos">2 of 2</span></p>
-<h2 id="v2h-triangle">A triangular terrace</h2>
-<p class="v2-body">On this {111} face, the atoms form a close-packed triangular pattern. The same crystal can expose both arrangements.</p>
+<h2 id="v2h-triangle">Now look for triangles</h2>
+<p class="v2-body">Panels c and f show octahedra with {111} faces. Here the atoms form a close-packed triangular pattern. Switch back to the square face to compare the two arrangements.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Choose a terrace</p><div class="v2-seg" role="group" aria-label="Choose a terrace"><button type="button" data-click="[data-face='100:1,0,0']" aria-pressed="false">Square {100}</button><button type="button" data-click="[data-face='111:1,1,1']" aria-pressed="false">Triangular {111}</button></div></div></div>
 <p class="v2-limit">An ideal gold crystal, one sphere per atom: far smaller than the real particles, and not reconstructed from the images.</p>
 <div class="v2-foot"><span class="v2-src">In the paper · Figure 1c, f</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-triangle">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-triangle" hidden></div>
 </section>
 <section class="v2-step" data-sec="face" aria-labelledby="v2h-face">
 <p class="v2-label"><span class="n">2</span>Neighbors<span class="pos">1 of 4</span></p>
-<h2 id="v2h-face">A face atom has company</h2>
-<p class="v2-body">Neighbors on the terrace and underneath it surround this atom. The open side faces the outside: on a square face it keeps 8 of the 12 an atom inside has.</p>
+<h2 id="v2h-face">How many neighbors does a face atom have?</h2>
+<p class="v2-body">An atom in the middle of a square face has 8 nearest neighbors. On a triangular face it has 9. An interior atom has 12.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Inspect an atom</p><div class="v2-seg" role="group" aria-label="Inspect an atom"><button type="button" data-click="[data-atom='face']" aria-pressed="false">Face</button><button type="button" data-click="[data-atom='edge']" aria-pressed="false">Edge</button><button type="button" data-click="[data-atom='corner']" aria-pressed="false">Corner</button><button type="button" data-click="[data-atom='interior']" aria-pressed="false">Interior</button></div></div></div>
 <p class="v2-limit">Neighbors are calculated from coordinates. Lines connect nearest neighbors; they do not represent individual covalent bonds.</p>
 <div class="v2-foot"><span class="v2-src">In the model · counted from coordinates</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-face">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-face" hidden></div>
@@ -112,15 +147,15 @@
 <section class="v2-step" data-sec="inside" aria-labelledby="v2h-inside">
 <p class="v2-label"><span class="n">2</span>Neighbors<span class="pos">4 of 4</span></p>
 <h2 id="v2h-inside">Inside, all twelve</h2>
-<p class="v2-body">This interior atom and its twelve nearest neighbors are buried inside the particle. The cut opens it; hidden atoms still count.</p>
+<p class="v2-body">This interior atom has twelve nearest neighbors. The cutaway hides some atoms so you can see inside. All of them still count.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-chips"><button class="v2-chip" type="button" data-click="#v2-cutaway" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Show inside</button></div></div></div>
 <p class="v2-limit">Hiding atoms changes visibility, never the scientific count.</p>
 <div class="v2-foot"><span class="v2-src">In the model · counted from coordinates</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-inside">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-inside" hidden></div>
 </section>
 <section class="v2-step" data-sec="size" aria-labelledby="v2h-size">
 <p class="v2-label"><span class="n">3</span>Size<span class="pos">1 of 1</span></p>
-<h2 id="v2h-size">Small changes the balance</h2>
-<p class="v2-body">The outside grows with area; the interior grows with volume. Smaller particles put a larger share of their atoms at the surface.</p>
+<h2 id="v2h-size">A larger share of atoms at the surface</h2>
+<p class="v2-body">Reduce the number of shells. The surface count falls, but the total count falls faster. The percentage at the surface rises.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#shells" data-out="#shell-count"><div class="v2-grow"><div class="v2-shead"><label for="v2r-size">Complete atomic shells</label><output></output></div><div class="v2-track"><input class="v2-range" id="v2r-size" type="range" min="3" max="10" step="1" value="6"></div><div class="v2-ends" aria-hidden="true"><span>3</span><span>10</span></div></div></div></div></div>
 <p class="v2-limit">Fixed spatial scale · complete-shell comparisons. The photographed particles are about 60 nanometres across.</p>
 <div class="v2-foot"><span class="v2-src">In the paper · Figure 1a–c</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-size">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-size" hidden></div>
@@ -128,7 +163,7 @@
 <section class="v2-step" data-sec="sites" aria-labelledby="v2h-sites">
 <p class="v2-label"><span class="n">4</span>Binding<span class="pos">1 of 3</span></p>
 <h2 id="v2h-sites">Where a molecule could sit</h2>
-<p class="v2-body">Atop, bridge and hollow markers locate possible adsorption positions. The marker is a geometric probe, not a molecule, calculated path or identified active site.</p>
+<p class="v2-body">A molecule might sit over one atom, between two atoms, or in a hollow. The marker shows only the geometry of each position.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Place a geometric marker</p><div class="v2-seg" role="group" aria-label="Place a geometric marker"><button type="button" data-click="[data-site='atop']" aria-pressed="false">Atop</button><button type="button" data-click="[data-site='bridge']" aria-pressed="false">Bridge</button><button type="button" data-click="[data-site='hollow']" aria-pressed="false">Fourfold hollow</button></div></div></div>
 <p class="v2-limit">Chemistry also depends on electronic structure, adsorbate, potential and environment.</p>
 <div class="v2-foot"><span class="v2-src">In the paper · Figure 1a</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-sites">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-sites" hidden></div>
@@ -141,7 +176,7 @@
 <p class="v2-limit">Revealing the layers changes visibility only; the marker locates a position, not a molecule.</p>
 <div class="v2-foot"><span class="v2-src">In the paper · Figure 1c</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-hollows">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-hollows" hidden></div>
 </section>
-<section class="v2-step" data-sec="found" aria-labelledby="v2h-found"> <p class="v2-label"><span class="n">4</span>Binding<span class="pos">3 of 3</span></p> <h2 id="v2h-found">In the dark the face matters; under light, edges and corners take over</h2> <p class="v2-body">Kang et al. used particles like these to turn CO₂ into CO. In the dark, the crystal face mattered most. When light excited the particles, the authors conclude that edges and corners took over as the main reaction sites. In this model those are the atoms with the fewest neighbours: 7 on an edge, 5 at a corner.</p> <p class="v2-limit">The model counts neighbours; it does not compute chemistry. The finding is the paper’s.</p> <div class="v2-foot"><span class="v2-src">In the paper · Kang et al. 2024</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-found">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-found" hidden></div> </section>
+<section class="v2-step" data-sec="found" aria-labelledby="v2h-found"> <p class="v2-label"><span class="n">4</span>Binding<span class="pos">3 of 3</span></p> <h2 id="v2h-found">Light changes which sites matter</h2> <p class="v2-body">Kang and colleagues studied gold particles that convert CO₂ to CO. In the dark, activity depended on the crystal face. Under plasmon excitation, their evidence points to edges and corners as the dominant sites.</p> <p class="v2-limit">The model counts neighbours; it does not compute chemistry. The finding is the paper’s.</p> <div class="v2-foot"><span class="v2-src">Kang et al. (2024) · Figure 4 and discussion</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-found">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-found" hidden></div> </section>
 <div class="v2-pager"><button class="v2-prev" type="button">← Back</button><span class="v2-pos"></span><button class="v2-next" type="button">Next →</button></div>
 </div>
 <section class="v2-dock" aria-label="This step’s control"></section>
