@@ -15,7 +15,7 @@ const SEC=[
  {id:'fill',ch:0,short:'Filling',beat:[0,30]},{id:'center',ch:0,short:'The center',beat:[30,192]},
  {id:'empty',ch:0,short:'Emptying',beat:[192,222]},{id:'last',ch:0,short:'The last to empty',beat:[222,384]},
  {id:'size',ch:1,short:'Size'}];
-const NOTE={film:'How full the particle is, from its center to its surface, for the frame on screen',size:'How full a particle of this radius is after the same 2 s, from center to surface'};
+const NOTE={film:'How full the particle is, from its center to its surface, for the frame on screen',size:'The slider changes this cross section. The animation compares two fixed radii, 50 and 25 nm.'};
 const TITLE={film:'How full, from center to surface',size:'After 2 s · a slice through the particle'};
 
 if(layoutV2()){

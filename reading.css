@@ -229,9 +229,12 @@ html.guided .guide-reading .note-body .paper-links a {display:inline-block;max-w
 html.guided .guide-reading .note-body #paper-caption {margin:0 0 16px}
 html.guided .guide-reading .note-body .source-more summary {padding:4px 0}
 html.guided .v2-chip[aria-pressed=true] {border-color:#95dcd27a;background:#95dcd21c}
-/* Keep the part of the slider ahead of the thumb visible at zero. */
+/* Keep a solid rail under the progress fill, even when gradients are
+   unavailable. Center the thumb on the ticks at every value. */
+html.guided .v2-dock .v2-track input.v2-range {display:block;height:22px}
 html.guided .v2-range::-webkit-slider-runnable-track {
- background:linear-gradient(90deg,var(--v2-accent) var(--f,0%),#637585 var(--f,0%))
+ background-color:#637585;
+ background-image:linear-gradient(90deg,var(--v2-accent) var(--f,0%),transparent var(--f,0%))
 }
 html.guided .v2-range::-moz-range-track {background:#637585}
 html.guided .v2-range::-webkit-slider-thumb {box-shadow:0 0 0 4px #95dcd24d,0 1px 3px #0003}

@@ -203,7 +203,7 @@ html.guided .v2-stage .fig-ann:not(.on-paper) .fig-ann-label b {
 
 /* Place the desktop readout beside its slider. Leave a fixed track
    width as the ion's position and the network description change. */
-@media(min-width:1160px) {
+@media(min-width:1024px) {
  html.guided .v2-dock .v2-slider {max-width:700px;align-items:center;position:relative}
  html.guided .v2-dock .v2-grow {
   display:grid;grid-template-columns:185px minmax(0,1fr);
@@ -217,7 +217,7 @@ html.guided .v2-stage .fig-ann:not(.on-paper) .fig-ann-label b {
  html.guided .v2-dock :is(.v2-track,.v2-ends,.v2-presets,.v2-play) {margin-top:0}
  html.guided .v2-dock .v2-note {grid-column:1/-1;text-align:center}
 }
-@media(min-width:1160px) and (max-height:940px) {
+@media(min-width:1024px) and (max-height:940px) {
  html.guided .v2-dock .v2-note {
   position:absolute;bottom:calc(100% + 20px);left:50%;transform:translateX(-50%);
   padding:6px 12px;background:#101522f5;border:1px solid var(--v2-line);border-radius:9px;

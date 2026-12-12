@@ -898,7 +898,7 @@ html.layout-v2 #chartProg:empty::before{content:'\a0'}
 <section class="v2-step" data-sec="tet" aria-labelledby="v2h-tet">
 <p class="v2-label"><span class="n">1</span>One hop<span class="pos">2 of 3</span></p>
 <h2 id="v2h-tet">A smaller gap between sites</h2>
-<p class="v2-body">Four oxygens enclose a <b>tetrahedral site</b>. Turn the model to see how each triangular face opens onto a neighboring octahedron. Lithium can pass through this gap.</p>
+<p class="v2-body">Four red oxygen ions enclose a <b>tetrahedral site</b>, marked in green. Select <b>Four neighbors</b> to see the octahedra that share its triangular faces.</p>
 <div class="v2-ctl-slot"><div class="v2-ctl"><p class="v2-ctl-label">Show</p><div class="v2-chips"><button class="v2-chip" type="button" data-check="#fFour" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>Four neighbors</button><button class="v2-chip" type="button" data-check="#fAll" aria-pressed="false"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l2.5 2.5L10 3"/></svg>All eight</button></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-tet">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-tet" hidden></div>
 </section>
@@ -906,7 +906,7 @@ html.layout-v2 #chartProg:empty::before{content:'\a0'}
 <p class="v2-label"><span class="n">1</span>One hop<span class="pos">3 of 3</span></p>
 <h2 id="v2h-hop">Follow one lithium ion</h2>
 <p class="v2-body">Slide from start to end. The green ion leaves an octahedron, passes through a tetrahedral site and enters a vacant octahedron. The paper calls this <b>o–t–o diffusion</b>.</p>
-<div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#hopS" data-fmt="hop"><button class="v2-play" type="button" data-click="#hopPlay" aria-label="Pause the hop"><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg></button><div class="v2-grow"><div class="v2-shead"><label for="v2r-hop">Lithium along the path</label><output></output></div><div class="v2-track"><input class="v2-range" id="v2r-hop" type="range" min="0" max="100" step="1" value="0"><span class="v2-tick" style="left:calc(9px + (100% - 18px) * 0.5)"></span></div><div class="v2-presets"><button type="button" class="first" data-set="0" style="left:0">Start</button><button type="button" data-set="50" style="left:calc(9px + (100% - 18px) * 0.5)">Tetrahedral site</button><button type="button" class="last" data-set="100" style="left:100%">End</button></div><p class="v2-note">Position along the path, not time.</p></div></div></div></div>
+<div class="v2-ctl-slot"><div class="v2-ctl"><div class="v2-slider" data-range="#hopS" data-fmt="hop" data-path><button class="v2-play" type="button" data-click="#hopPlay" aria-label="Pause the hop"><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/></svg></button><div class="v2-grow"><div class="v2-shead"><label for="v2r-hop">Lithium along the path</label><output></output></div><div class="v2-track"><input class="v2-range" id="v2r-hop" type="range" min="0" max="100" step="1" value="0"><span class="v2-tick" style="left:calc(9px + (100% - 18px) * 0.5)"></span></div><div class="v2-presets"><button type="button" class="first" data-set="0" style="left:0">Start</button><button type="button" data-set="50" style="left:calc(9px + (100% - 18px) * 0.5)">Tetrahedral site</button><button type="button" class="last" data-set="100" style="left:100%">End</button></div><p class="v2-note">Position along the path, not time.</p></div></div></div></div>
 <div class="v2-foot"><span class="v2-src">In the paper · p. 2</span><button class="v2-morebtn" type="button" aria-expanded="false" aria-controls="v2m-hop">More on this step<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button><button class="v2-go" type="button" hidden>Go to this view</button></div><div class="v2-more-body" id="v2m-hop" hidden></div>
 </section>
 <section class="v2-step" data-sec="count" aria-labelledby="v2h-count">
@@ -1286,6 +1286,9 @@ function placeCallout(id,cands,title,note,o,st){if(!cands.length)return;
 //  STEPS 1–2: THE FRAME
 // =====================================================================
 const FR={S:1.7,octa:true,showO:true,four:false,all:false};
+// Aim just off the body diagonal so a near octahedral site cannot hide
+// the gap. These radii size the markers only. All site coordinates use fp.
+const TET_VIEW={yaw:.47,pitch:.15,frame:2.06,target:-.15,metal:.32,oxygen:.36,site:.24};
 const fp=(i,j,k)=>V((i-1)*FR.S,(j-1)*FR.S,(k-1)*FR.S);
 // In this cell metal sites are the odd-sum corners, so the centre (1,1,1) is a metal site.
 const T_O=[[0,0,0],[1,1,0],[1,0,1],[0,1,1]],T_C=[[1,0,0],[0,1,0],[0,0,1],[1,1,1]];
@@ -1304,10 +1307,10 @@ function buildFrame(kind){
     if(cat){
       const centre=i===1&&j===1&&k===1,corner=T_C.some(c=>same(c,key));
       if(!tet){const m=ball(g,p,centre?.46:.34,centre?0xffffff:COL.site,centre?{emissive:0x3a4a40}:{});m.userData.core=centre}
-      else ball(g,p,corner?.46:.3,COL.site,corner?{}:{opacity:.22});
+      else ball(g,p,corner?TET_VIEW.metal:.3,COL.site,corner?{}:{opacity:.18});
     }else if(tet||FR.showO){
       const inT=T_O.some(c=>same(c,key));
-      const o=ball(g,p,tet?(inT?.36:.24):.27,COL.o,tet&&!inT?{opacity:.2}:{});o.userData.core=!tet&&Math.abs(i-1)+Math.abs(j-1)+Math.abs(k-1)===1;
+      const o=ball(g,p,tet?(inT?TET_VIEW.oxygen:.24):.27,COL.o,tet&&!inT?{opacity:.2}:{});o.userData.core=!tet&&Math.abs(i-1)+Math.abs(j-1)+Math.abs(k-1)===1;
     }
   }
   if(!tet){
@@ -1321,18 +1324,18 @@ function buildFrame(kind){
     setVtitle('one rocksalt unit cell · oxygen and metal grids interlock');
   }else{
     const P=T_O.map(c=>fp(...c)),TC=T_C.map(c=>fp(...c)),T=fp(.5,.5,.5);
-    solids(g,[{P,F:TET_F,E:TET_E,color:COL.o4}],{opacity:FR.four?.35:.62,edgeOpacity:1});
-    ball(g,T,.24,COL.td,{emissive:0x0d4a24});const gl=makeGlow(0x7dffb0,1.6);gl.position.copy(T);g.add(gl);
+    solids(g,[{P,F:TET_F,E:TET_E,color:COL.o4}],{opacity:FR.four?.10:.27,edgeOpacity:1});
+    ball(g,T,TET_VIEW.site,COL.td,{emissive:0x0d4a24});const gl=makeGlow(0x7dffb0,1.6);gl.position.copy(T);g.add(gl);
     lines(g,TC.map(c=>[T,c]),0xffffff,.55,true);
     if(FR.four){
       const tint=[0x57c7d4,0x6f97ff,0xb892ff,0xf6c453];
       T_C.forEach((c,n)=>{solids(g,[{P:octaPoints(c),F:OCT_F,E:OCT_E,color:tint[n]}],{opacity:.16,edgeOpacity:.5,shrink:.995});
         const face=T_O.filter(o=>Math.abs(o[0]-c[0])+Math.abs(o[1]-c[1])+Math.abs(o[2]-c[2])===1).map(o=>fp(...o));
-        solids(g,[{P:face,F:[[0,1,2]],E:[[0,1],[1,2],[0,2]],color:tint[n]}],{opacity:.85,edgeOpacity:1,edgeLighten:.6})});
+        solids(g,[{P:face,F:[[0,1,2]],E:[[0,1],[1,2],[0,2]],color:tint[n]}],{opacity:.36,edgeOpacity:1,edgeLighten:.6})});
     }
     if(FR.all){for(const a of[0,1])for(const b of[0,1])for(const c of[0,1]){if(!a&&!b&&!c)continue;ball(g,fp(a+.5,b+.5,c+.5),.17,COL.td,{emissive:0x0d4a24})}}
-    callout('td',T,'Tetrahedral site','A smaller gap inside four oxygens',{tone:COL.td,r:.24,dir:[1,.75],dist:34});
-    callout('corner',TC[3],'Neighbouring metal site','',{r:.46,dir:[1,-.6],dist:10});
+    callout('td',T,'Tetrahedral site','A smaller gap inside four oxygens',{tone:COL.td,r:TET_VIEW.site,dir:[-1,-.08],dist:55});
+    callout('corner',TC[3],'Octahedral site','',{r:TET_VIEW.metal,dir:[1,.14],dist:55});
     flushNotes();
     const lg=[[hex(COL.td),'Tetrahedral site'],[hex(COL.o4),'Tetrahedron of 4 O','tri'],[hex(COL.site),'Its 4 metal-site neighbours'],[hex(COL.o),'Oxygen']];
     if(FR.four)lg.push(['#c09aff','Octahedra sharing a face','tri']);legend(lg);
@@ -1897,7 +1900,7 @@ function figurePanel(){
   const S=STEPS[step];
   if(opening.on)return['drxTop','Top row, DRX: one of its octahedra, a metal between six oxygens, lifts into the stage.'];
   if(S.id==='frame')return['top','Top row · layered, spinel and disordered rocksalt (DRX), from left to right.'];
-  if(S.id==='tet')return['key','In the key, the small dark-green ball is the Li⁺ tetrahedral interstitial, the site this step adds.'];
+  if(S.id==='tet')return['key','The small dark-green sphere in the key shows Li⁺ at a tetrahedral site. The green marker in the model shows where the ion can pass.'];
   if(S.scene==='hop'){const n=hop.d?hop.d.n:0;
     if(n===0)return['hop0','Middle row · 0-TM means no transition metal borders this gap.'];
     if(n===1)return['hop1','Middle row: the layered 1-TM hop, “tolerable repulsion”.'];
@@ -2045,7 +2048,15 @@ function goStep(i,noScroll,instant){
   $('#tip').style.display='none';canvas.style.cursor='';
   // Without WebGL the builders skip the drawing and fill in the panel's readouts (dip() then runs the build at once).
   {const build=()=>{if(step!==i)return;const was=sceneName;sceneName=S.scene;
-    if(S.scene==='frame'){if(GL){buildFrame(S.id==='frame'?'octa':'tet');view.target.set(0,0,0);setHome(FR.S*2.35,.62,.38)}}
+    if(S.scene==='frame'){
+      if(GL){
+        const tet=S.id==='tet';
+        buildFrame(tet?'tet':'octa');
+        view.target.setScalar(tet?FR.S*TET_VIEW.target:0);
+        if(tet)setHome(FR.S*TET_VIEW.frame,TET_VIEW.yaw,TET_VIEW.pitch);
+        else setHome(FR.S*2.35,.62,.38);
+      }
+    }
     else if(S.scene==='hop'){if(was!=='hop')buildHop();setPreset(S.preset);hop.s=0}
     else if(S.scene==='grid')buildGrid(true);
     else if(S.scene==='slab'){if(GL){buildSlab();view.target.set(0,0,0);setHome(SLAB.home,-Math.PI/2+.13,.05)}}

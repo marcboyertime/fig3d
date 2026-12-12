@@ -34,11 +34,17 @@ export function createLayoutV2(o) {
   // readout before paint, so the displayed radius and time stay in sync.
   // Some models attach their source controls only after the guide starts.
   const mirrors = new WeakSet();
-  function mirror(out, source) {
+  // Expose scientific values in the same units as the visible readout.
+  // Internal slider ticks can mean thousandths of a composition or a path.
+  function describe(range, text) {
+    if (text && range.getAttribute('aria-valuetext') !== text) range.setAttribute('aria-valuetext', text);
+  }
+  function mirror(out, source, range) {
     if (!source) return;
     const copy = () => {
       const text = source.textContent;
       if (out.textContent !== text) out.textContent = text;
+      describe(range, text);
     };
     copy();
     new MutationObserver(copy).observe(source, {childList:true, characterData:true, subtree:true});
@@ -394,13 +400,18 @@ export function createLayoutV2(o) {
       for (const s of c.querySelectorAll('.v2-slider')) {
         const src = $(s.dataset.range), r = s.querySelector('input[type=range]'); if (!src) continue;
         if (!r.dataset.drag && r.value !== src.value) r.value = src.value;
-        r.style.setProperty('--f', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+        const fraction = (r.value - r.min) / (r.max - r.min);
+        r.style.setProperty('--f', fraction * 100 + '%');
         const out = s.querySelector('output');
         if (out && s.dataset.out) {
-          if (!mirrors.has(out)) mirror(out, $(s.dataset.out));
+          if (!mirrors.has(out)) mirror(out, $(s.dataset.out), r);
         } else if (out) {
           const t = o.fmt?.[s.dataset.fmt]?.(+src.value) ?? src.value;
           if (out.innerHTML !== t) out.innerHTML = t;
+          // Energy and site names can recur along the same path.
+          const position = s.hasAttribute('data-path') ? Math.round(1000 * fraction) / 10 + '% along the path, ' : '';
+          const value = out.childElementCount ? Array.from(out.childNodes, n => n.textContent).join(', ') : out.textContent;
+          describe(r, position + value);
         }
         for (const p of s.querySelectorAll('[data-set]')) {
           const x = +src.value, val = String(p.dataset.lo != null ? x >= +p.dataset.lo && x <= +p.dataset.hi : Math.abs(x - +p.dataset.set) < .26);
