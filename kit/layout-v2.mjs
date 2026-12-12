@@ -30,6 +30,20 @@ export function createLayoutV2(o) {
     timer: 0, cand: -1, candT: 0, readTop: 0, jump: -1, jumpT: 0, shift: 0, vis: 0, freeze: 0, opening: false, mast: 56, pin: 120, fold: 0};
   const opening = o.opening || {on: () => false, flying: () => false, end() {}};
   const after = o.after || (fn => fn());
+  // The model can animate after the layout's frame callback. Mirror its
+  // readout before paint, so the displayed radius and time stay in sync.
+  // Some models attach their source controls only after the guide starts.
+  const mirrors = new WeakSet();
+  function mirror(out, source) {
+    if (!source) return;
+    const copy = () => {
+      const text = source.textContent;
+      if (out.textContent !== text) out.textContent = text;
+    };
+    copy();
+    new MutationObserver(copy).observe(source, {childList:true, characterData:true, subtree:true});
+    mirrors.add(out);
+  }
 
   // ---- Build: masthead, kicker, the steps in the left column, the dock (phones), the stage's chip and key button ----
   const bar = o.bar; bar.classList.add('v2-bar'); o.brand.classList.add('v2-brand');
@@ -348,7 +362,7 @@ export function createLayoutV2(o) {
   // While the stage is only partly on screen (the first screen, under the cover), the model and its labels are drawn in the
   // middle of the part that shows; the shift eases to none as the stage pins, and holds while an opening flies
   function shift() {
-    const r = o.stage.getBoundingClientRect(), mast = v.phone ? 52 : 56, top = Math.max(r.top, mast), bot = Math.min(r.bottom, innerHeight);
+    const r = o.stage.getBoundingClientRect(), mast = v.mast, top = Math.max(r.top, mast), bot = Math.min(r.bottom, innerHeight);
     v.vis = bot - top > 120 ? bot - top : 0;
     let d = bot > top && bot - top < r.height - 1 ? clamp(r.top + r.height / 2 - (top + bot) / 2, -(r.height / 2 - 90), r.height / 2 - 90) : 0;
     if (opening.flying()) d = v.freeze; else v.freeze = d;
@@ -382,7 +396,12 @@ export function createLayoutV2(o) {
         if (!r.dataset.drag && r.value !== src.value) r.value = src.value;
         r.style.setProperty('--f', (r.value - r.min) / (r.max - r.min) * 100 + '%');
         const out = s.querySelector('output');
-        if (out) { const t = s.dataset.out ? ($(s.dataset.out)?.textContent || '') : o.fmt?.[s.dataset.fmt]?.(+src.value) ?? src.value; if (out.innerHTML !== t) out.innerHTML = t; }
+        if (out && s.dataset.out) {
+          if (!mirrors.has(out)) mirror(out, $(s.dataset.out));
+        } else if (out) {
+          const t = o.fmt?.[s.dataset.fmt]?.(+src.value) ?? src.value;
+          if (out.innerHTML !== t) out.innerHTML = t;
+        }
         for (const p of s.querySelectorAll('[data-set]')) {
           const x = +src.value, val = String(p.dataset.lo != null ? x >= +p.dataset.lo && x <= +p.dataset.hi : Math.abs(x - +p.dataset.set) < .26);
           if (p.getAttribute('aria-pressed') !== val) p.setAttribute('aria-pressed', val);
