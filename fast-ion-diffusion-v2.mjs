@@ -21,12 +21,12 @@ const QUESTION={sites:'sites',average:'sites',cell:'sites',concerted:'event',sin
 // The figure each step reads from, the panel that matches the model, and the panel's note (from the figures' own captions)
 const PANEL={sites:'2e',average:'2b',cell:'2b',concerted:'3b',single:'3e',barrier:'4a',barrierB:'4b'};
 const NOTE={
- '2e':'Panel e · where lithium spent its time in the simulation: the density stretches along the T–O–T channel',
- '2b':'Panel b · LLZO, its lithium sites drawn as partly filled green spheres and its channels as green bars',
+ '2e':'Panel e · Simulated lithium density follows the T–O–T path.',
+ '2b':'Panel b · Green bars link the partly occupied lithium sites.',
  '3b':'Panel b · The ring tracks energy along the five-ion path.',
  '3e':'Panel e · The ring tracks one ion’s energy along T → O → T.',
- '4a':'Panel a · the framework landscape with flat-topped high sites',
- '4b':'Panel b · the same landscape with each high site in a dip'};
+ '4a':'Panel a · The energy profile flattens at each higher site.',
+ '4b':'Panel b · Each higher site now sits in a local energy well.'};
 const stepOf=s=>s.question==='sites'?(s.context?'cell':s.occupancy==='average'?'average':'sites'):s.question==='event'?(s.compare==='single'?'single':'concerted'):s.landscape==='b'?'barrierB':'barrier';
 
 if(layoutV2()){
@@ -44,7 +44,14 @@ if(layoutV2()){
  const wait=document.createElement('p');wait.className='v2-wait';wait.setAttribute('aria-hidden','true');wait.textContent='The inset of Figure 3b will lift off the figure into this space';stage.append(wait);
  // The opening's lift starts from this figure (fast-ion-diffusion.js, emergence.start)
  window.Fig3DPairFigure=()=>({img,layer:ex});
- window.Fig3DFigureRoom=()=>Math.round((innerHeight-56)*.46);
+ window.Fig3DFigureRoom=()=>{
+  const room=Math.round((innerHeight-56)*.46);
+  if(!document.documentElement.classList.contains('guided')||innerWidth<=860)return room;
+  // Reserve the taller energy comparison even on the preceding sites step.
+  // At 720 px the step and toolbar use 428 px, the note and gap another 38.
+  // The old picture can then crossfade without pushing the note out of view.
+  return Math.min(room,Math.max(210,innerHeight-466));
+ };
 
  // ———— Wait for the page's module (it loads its data first), then lay out the steps ————
  const ready=()=>document.documentElement.dataset.ready==='true';
