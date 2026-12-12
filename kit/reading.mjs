@@ -1,3 +1,5 @@
+import {showReading,returnToView} from '../view-state.mjs';
+
 // The conclusion comes from the page. Captions, permissions and model
 // records stay attached to their original nodes so live figure changes
 // continue to update the source a reader sees.
@@ -34,7 +36,9 @@ export function attachReading(o, jumpTo, menu, dialog, trigger, stop) {
   }
   for (const br of reading.querySelectorAll('.notes-grid h2 br')) br.replaceWith(' ');
   const behavior = o.reduced ? 'instant' : 'smooth';
+  const stepHash = () => '#' + o.explorer.querySelector('.v2-step.is-current').dataset.sec;
   function finish(instant = false) {
+    showReading('#summary',stepHash());
     title.focus({preventScroll:true});
     title.scrollIntoView({block:'start',behavior:instant ? 'instant' : behavior});
   }
@@ -49,14 +53,16 @@ export function attachReading(o, jumpTo, menu, dialog, trigger, stop) {
   resume.setAttribute('aria-label','Return to the current step');
   trigger.after(resume);
   resume.addEventListener('click', () => {
+    returnToView();
     trigger.focus({preventScroll:true});
     o.explorer.scrollIntoView({block:'start',behavior});
   });
   // Keep the outline accessible while the walkthrough is off screen. Avoid
   // layout reads in the animation loop and preserve the current camera.
   const visible = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && o.bar.classList.contains('reading-now')) returnToView();
     o.bar.classList.toggle('reading-now', !e.isIntersecting && e.boundingClientRect.bottom <= o.bar.offsetHeight);
-  }, {rootMargin:'-56px 0px 0px'});
+  }, {rootMargin:'-'+o.bar.offsetHeight+'px 0px 0px'});
   visible.observe(o.explorer);
   for (const button of reading.querySelectorAll('[data-revisit]')) {
     const k = o.sections.findIndex(s => s.id === button.dataset.revisit);
@@ -115,6 +121,7 @@ export function attachReading(o, jumpTo, menu, dialog, trigger, stop) {
   function route(id) {
     if (id === '#summary') finish(true);
     if (sourceRow.id && id === '#' + sourceRow.id) {
+      showReading(id,stepHash());
       sourceRow.open = true;
       sourceRow.querySelector('summary').focus({preventScroll:true});
       sourceRow.scrollIntoView({block:'start',behavior:'instant'});
@@ -124,5 +131,5 @@ export function attachReading(o, jumpTo, menu, dialog, trigger, stop) {
   if (hash === '#summary' || (sourceRow.id && hash === '#' + sourceRow.id)) {
     document.fonts.ready.then(() => requestAnimationFrame(() => { stop(); route(hash); }));
   }
-  return {finish};
+  return {finish,returnToView};
 }

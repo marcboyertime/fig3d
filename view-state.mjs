@@ -35,6 +35,23 @@ export function decodeView(fields, params, state, reduce) {
   return s;
 }
 
+// A summary is a shareable destination in its own right. While it is
+// open, delayed model updates belong to the view restored by Resume.
+let reading = null;
+function replaceFragment(hash) {
+  if (location.hash !== hash) history.replaceState(history.state, '', location.pathname + location.search + hash);
+}
+export function showReading(hash, step) {
+  if (!reading) reading = {resume: location.hash === hash ? step : location.hash};
+  reading.anchor = hash;
+  replaceFragment(hash);
+}
+export function returnToView() {
+  if (!reading) return;
+  if (location.hash === reading.anchor) replaceFragment(reading.resume);
+  reading = null;
+}
+
 // Keep the address in step with the view without adding history entries; waits for the reader to pause.
 export function viewWriter(delay = 400) {
   let timer = 0;
@@ -43,10 +60,10 @@ export function viewWriter(delay = 400) {
     timer = setTimeout(() => {
       if (typeof location === 'undefined' || typeof history === 'undefined') return;   // not in a browser (Node checks)
       // ':' and ',' are legal in a fragment: keep them readable (face=111:1,1,1, not face=111%3A1%2C1%2C1).
-      const h = params.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ','), here = location.pathname + location.search;
-      if (!h && !viewParams()) return;   // leave a plain #anchor alone
-      const url = here + (h ? '#' + h : '');
-      if (url !== here + location.hash) history.replaceState(history.state, '', url);
+      const h = params.toString().replace(/%3A/gi, ':').replace(/%2C/gi, ',');
+      if (!h && !viewParams(reading?.resume ?? location.hash)) return;   // leave a plain #anchor alone
+      if (reading) reading.resume = h ? '#' + h : '';
+      else replaceFragment(h ? '#' + h : '');
     }, delay);
   };
 }

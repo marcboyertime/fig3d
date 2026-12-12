@@ -90,6 +90,7 @@ export function createGuide(o, v, jumpTo, opening) {
   }
   return {
     update(k) {
+      reading?.returnToView();
       for (const [panel,extra] of extras) {
         if (panel.parentNode === extra) extra.before(panel);
         extra.remove();
